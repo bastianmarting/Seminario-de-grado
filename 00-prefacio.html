@@ -173,7 +173,7 @@ p {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./index.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">index</span></span></a>
+ <span class="menu-text">Abstract</span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -185,43 +185,43 @@ p {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./01-introduccion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introducción</span></span></a>
+ <span class="menu-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introducción</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./02-marco-teorico.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Antecedentes conceptuales y empíricos</span></span></a>
+ <span class="menu-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Antecedentes conceptuales y empíricos</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./03-metodologia.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Metodología</span></span></a>
+ <span class="menu-text"><span class="chapter-number">3</span>&nbsp; <span class="chapter-title">Metodología</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./04-resultados.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Resultados</span></span></a>
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Resultados</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./05-discusion.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Discusión</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Discusión</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./06-conclusiones.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Conclusiones</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Conclusiones</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Referencias</span></span></a>
+ <span class="menu-text">Referencias</span></a>
   </div>
 </li>
         <li class="sidebar-item sidebar-item-section">
@@ -1004,6 +1004,217 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 </script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  const parseNumberParts = (value) =>
+    (value || "")
+      .split(".")
+      .map((part) => parseInt(part, 10))
+      .filter((num) => !Number.isNaN(num));
+
+  const formatNumberParts = (parts) => parts.join(".");
+
+  const adjustNumber = (value) => {
+    const trimmed = (value || "").trim();
+    if (!/^\d/.test(trimmed)) {
+      return trimmed;
+    }
+    const parts = parseNumberParts(trimmed);
+    if (!parts.length) {
+      return "";
+    }
+  parts[0] = parts[0] - 1;
+    if (parts[0] <= 0) {
+      return "";
+    }
+    return formatNumberParts(parts);
+  };
+
+  const removeSpacer = (node) => {
+    let sibling = node.nextSibling;
+    while (sibling && sibling.nodeType === Node.TEXT_NODE) {
+      const cleaned = sibling.textContent.replace(/\u00a0/g, "").trim();
+      const next = sibling.nextSibling;
+      if (cleaned.length === 0) {
+        sibling.remove();
+        sibling = next;
+      } else {
+        break;
+      }
+    }
+  };
+
+  const clearNumber = (node) => {
+    if (!node) return;
+    node.textContent = "";
+    node.classList.add("chapter-number--hidden");
+    node.style.display = "none";
+    removeSpacer(node);
+  };
+
+  const ensureChapterSpacing = (node) => {
+    if (!node || !node.classList.contains("chapter-number")) return;
+
+    let numeric = (node.textContent || "").replace(/\.+\s*$/u, "");
+    if (!numeric) return;
+
+    node.textContent = numeric;
+
+    const contextsNeedingSpace = node.closest(".quarto-title-block") ||
+      node.closest("nav.quarto-page-breadcrumbs");
+
+    node.textContent = `${numeric}.`;
+
+    if (contextsNeedingSpace) {
+      const next = node.nextSibling;
+      const hasWhitespaceText =
+        next &&
+        next.nodeType === Node.TEXT_NODE &&
+        /\s/.test(next.textContent || "");
+      if (!hasWhitespaceText) {
+        node.insertAdjacentText("afterend", "\u00a0");
+      }
+    }
+  };
+
+  const applyNumber = (node) => {
+    if (!node) return;
+    const adjusted = adjustNumber(node.textContent);
+    if (!adjusted) {
+      clearNumber(node);
+    } else {
+      node.textContent = adjusted;
+      node.classList.remove("chapter-number--hidden");
+      node.style.display = "inline-block";
+      removeSpacer(node);
+      ensureChapterSpacing(node);
+    }
+  };
+
+  const updateDataNumber = (node) => {
+    const current = node.getAttribute("data-number");
+    if (current === null) return;
+    const adjusted = adjustNumber(current);
+    if (adjusted) {
+      node.setAttribute("data-number", adjusted);
+    } else {
+      node.removeAttribute("data-number");
+    }
+  };
+
+  const isFrontMatterHref = (href) =>
+    /\/?index\.html(?:#|$)/i.test(href || "") ||
+    /\/?00-prefacio\.html(?:#|$)/i.test(href || "");
+
+  document
+    .querySelectorAll(".sidebar .chapter-number")
+    .forEach((node) => {
+      const link = node.closest("a");
+      const href = link ? link.getAttribute("href") : "";
+      if (isFrontMatterHref(href)) {
+        clearNumber(node);
+      } else {
+        applyNumber(node);
+      }
+    });
+
+  const pathname = window.location.pathname || "";
+
+  document
+    .querySelectorAll('.quarto-title-block .chapter-number')
+    .forEach((node) => {
+      if (isFrontMatterHref(pathname)) {
+        clearNumber(node);
+      } else {
+        applyNumber(node);
+      }
+    });
+
+  document
+    .querySelectorAll('nav.quarto-page-breadcrumbs .chapter-number')
+    .forEach((node) => {
+      const link = node.closest('a');
+      const href = link ? link.getAttribute('href') : pathname;
+      if (isFrontMatterHref(href)) {
+        clearNumber(node);
+      } else {
+        applyNumber(node);
+      }
+    });
+
+  document
+    .querySelectorAll("main .header-section-number")
+    .forEach((node) => {
+      if (isFrontMatterHref(pathname)) {
+        const section = node.closest("section");
+        if (section && section.matches(".level1:first-of-type, .level2:first-of-type")) {
+          clearNumber(node);
+          return;
+        }
+      }
+      applyNumber(node);
+    });
+
+  document
+    .querySelectorAll("main [data-number]")
+    .forEach(updateDataNumber);
+
+  document
+    .querySelectorAll("#TOC .header-section-number")
+    .forEach((node) => {
+      const link = node.closest("a");
+      const href = link ? link.getAttribute("href") : "";
+      if (isFrontMatterHref(href)) {
+        clearNumber(node);
+      } else {
+        applyNumber(node);
+      }
+    });
+
+  document
+    .querySelectorAll("#TOC [data-number]")
+    .forEach(updateDataNumber);
+
+  document
+    .querySelectorAll('#TOC a[data-scroll-target][data-number]')
+    .forEach(updateDataNumber);
+
+  const expandMarginToc = () => {
+    const toc = document.getElementById("TOC");
+    if (!toc) return;
+    toc.querySelectorAll("ul.collapse").forEach((node) => {
+      node.classList.remove("collapse");
+      node.classList.add("toc-expanded");
+    });
+    toc.querySelectorAll("[data-bs-toggle='collapse']").forEach((trigger) => {
+      trigger.removeAttribute("data-bs-toggle");
+      trigger.setAttribute("aria-expanded", "true");
+    });
+  };
+
+  expandMarginToc();
+});
+</script>
+<style>
+.sidebar .chapter-number {
+  display: inline-block;
+  min-width: 1ch;
+  margin-right: 0.1ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.chapter-number--hidden {
+  visibility: hidden !important;
+  display: none !important;
+}
+.toc-expanded {
+  display: block !important;
+  visibility: visible !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+</style>
+
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -1557,13 +1768,13 @@ document.addEventListener("DOMContentLoaded", () => {
   </script>
 <nav class="page-navigation" aria-label="Página">
   <div class="nav-page nav-page-previous">
-      <a href="./index.html" class="pagination-link" aria-label="index">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">index</span></span>
+      <a href="./index.html" class="pagination-link" aria-label="Abstract">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text">Abstract</span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./01-introduccion.html" class="pagination-link" aria-label="Introducción">
-        <span class="nav-page-text"><span class="chapter-number">2</span>&nbsp; <span class="chapter-title">Introducción</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">1</span>&nbsp; <span class="chapter-title">Introducción</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Ejecutar el código</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
