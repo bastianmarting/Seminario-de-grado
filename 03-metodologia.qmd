@@ -37,40 +37,40 @@ Al ser aplicado de manera online no probabilístico, excluye a personas que no u
 
 Las variables dependientes son la percepción de que en Chile se recompensa el esfuerzo donde se pregunta: "Quienes más se esfuerzan logran obtener mayores recompensas que quienes se esfuerzan menos" y la percepción de que se recompensa el talento "Quienes poseen más talento logran obtener mayores recompensas que quienes poseen menos talento". Ambas se miden de en un ítem tipo Likert de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo) y provienen del instrumento de @castillo_et_al_multidimensional_merit_beliefs_2023 [pp. 461-462]. Como cada percepción se mide con un solo ítem, no es posible estimar su confiabilidad. La batería se aplicó en tres versiones con distinto orden de los ítems, asignadas al azar [@castillo_et_al_multidimensional_merit_beliefs_2023, p. 462], que se reúnen en una sola variable para cada percepción. Se puede ver los descriptivos de ambas variables en la @tbl-distribucion.
 
+`La @tbl-descriptivos presenta los estadísticos descriptivos de todas las variables del estudio.
+
 ```{r}
-#| label: fig-distribucion
-#| fig-cap: "Distribución de la percepción de recompensa al esfuerzo y al talento (%)"
-#| fig-width: 9
-#| fig-height: 2.6
-#| out-width: "100%"
-niveles <- c("Totalmente en desacuerdo", "En desacuerdo",
-             "Ni de acuerdo ni en desacuerdo", "De acuerdo", "Totalmente de acuerdo")
-colores <- c("#d6393a", "#f28383", "#d4d4d4", "#6aabf1", "#1b64be")  # desacuerdo, neutro, acuerdo
+#| label: tbl-descriptivos
+#| tbl-cap: "Estadísticos descriptivos de las variables del estudio (N = 2.079)"
+#| echo: false
+#| column: page
+#| html-table-processing: none
+library(dplyr)
+library(summarytools)
+st_options(lang = "es", footnote = NA, dfSummary.silent = TRUE)
 
-dist <- bind_rows(
-  data.frame(item = "Esfuerzo", valor = df_proc$per_effort),
-  data.frame(item = "Talento",  valor = df_proc$per_talent)
-) %>%
-  count(item, valor) %>%
-  group_by(item) %>%
-  mutate(pct       = 100 * n / sum(n),
-         respuesta = factor(niveles[valor], levels = rev(niveles)),
-         item      = factor(item, levels = c("Talento", "Esfuerzo"))) %>%  # esfuerzo arriba
-  ungroup()
+tabla_df <- readRDS(here::here("input", "data-proc", "base_proc_ola1.rds")) %>%
+  dplyr::select(
+    "Percepción de recompensa al esfuerzo" = per_effort,
+    "Percepción de recompensa al talento"  = per_talent,
+    "Ingreso del hogar"                    = ingresos_f,
+    "Estatus social subjetivo"             = estat_subj,
+    "Movilidad social subjetiva"           = movilidad,
+    "Nivel educacional"                    = educ_f,
+    "Sexo"                                 = sexo_f,
+    "Edad"                                 = edad_f,
+    "Versión de la batería"                = version_f
+  )
 
-ggplot(dist, aes(x = pct, y = item, fill = respuesta)) +
-  geom_col(width = 0.6, color = "white", linewidth = 0.6) +
-  geom_text(aes(label = paste0(num(pct, 0), "%"),
-                color = valor %in% c(1, 5), group = respuesta),
-            position = position_stack(vjust = 0.5), size = 3.3, show.legend = FALSE) +
-  scale_fill_manual(values = setNames(colores, niveles), breaks = niveles, name = NULL) +
-  scale_color_manual(values = c(`TRUE` = "white", `FALSE` = "#191919"), guide = "none") +
-  scale_x_continuous(expand = c(0, 0)) +
-  labs(x = NULL, y = NULL) +
-  guides(fill = guide_legend(nrow = 1)) +
-  theme_minimal(base_size = 11) +
-  theme(legend.position = "top", legend.text = element_text(size = 8),
-        panel.grid = element_blank(), axis.text.x = element_blank())
+if (knitr::is_html_output()) {
+  print(dfSummary(tabla_df, decimal.mark = ",", max.string.width = 40),
+        method = "render", headings = FALSE, footnote = NA)
+} else {
+  tabla_pdf <- dfSummary(tabla_df, decimal.mark = ",", graph.col = FALSE,
+                         style = "grid", plain.ascii = FALSE)
+  knitr::asis_output(paste(capture.output(print(tabla_pdf, headings = FALSE, footnote = NA)),
+                           collapse = "\n"))
+}
 ```
 
 ### Variables independientes
