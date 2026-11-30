@@ -1,12 +1,22 @@
 ﻿---
 title: "Resultados"
+execute:
+  echo: false
+  warning: false
+  message: false
 ---
-## Analisis descriptivo
+## Análisis descriptivo preeliminar
 
-Resumen de las estadisticas descriptivas clave y visualizaciones de apoyo.
+
+
+
+
+
+
+
 
 ## Modelos
-
 Presentacion de los resultados de los modelos propuestos, con interpretacion y conclusiones.
+En desarrollo próximo semestre ...
 
 
