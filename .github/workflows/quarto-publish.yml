@@ -47,6 +47,9 @@ jobs:
             any::sjPlot
             any::corrplot
             any::psych
+            any::broom
+            any::rempsyc
+            any::flextable
 
       - name: Render
         run: quarto render
