@@ -8,15 +8,14 @@ execute:
 ```{r}
 #| label: setup-resultados
 #| include: false
-if (!requireNamespace("pacman", quietly = TRUE)) install.packages("pacman")
-pacman::p_load(
-  dplyr,       # Para trabajar con los datos
-  ggplot2,     # Para crear gráficos
-  sjmisc,      # Para explorar frecuencias
-  sjPlot,      # Para tablas de correlación
-  corrplot,    # Para visualizar matrices de correlación
-  psych        # Para contar casos por pares
-)
+library(pacman)
+library(dplyr)
+library(ggplot2)
+library(sjmisc)
+library(sjPlot)
+library(corrplot)
+library(psych)
+
 df_proc <- readRDS(here::here("input", "data-proc", "base_proc_ola1.rds"))
 ```
 
