@@ -8,6 +8,7 @@ execute:
 ```{r}
 #| label: setup-resultados
 #| include: false
+#| echo: false
 library(dplyr)
 library(ggplot2)
 library(sjmisc)
@@ -24,6 +25,7 @@ La @tbl-prueba-t presenta la prueba t para muestras pareadas entre ambas percepc
 
 ```{r}
 #| label: tbl-prueba-t
+#| echo: false
 #| tbl-cap: "Prueba t para muestras pareadas entre la percepción de recompensa al esfuerzo y al talento"
 test_esf_tal <- t.test(df_proc$per_effort, df_proc$per_talent,
                        paired = TRUE,
@@ -46,6 +48,7 @@ Dado que ambas variables son ordinales, se utilizó la correlación de Spearman 
 ```{r}
 #| label: tbl-cor-esf-tal
 #| tbl-cap: "Correlación entre la percepción de recompensa al esfuerzo y al talento"
+#| echo: false
 # Seleccionamos las dos variables
 x <- df_proc$per_effort
 y <- df_proc$per_talent
@@ -68,6 +71,7 @@ La @tbl-cruce-esf-tal presenta la distribución conjunta de ambas percepciones.
 ```{r}
 #| label: tbl-cruce-esf-tal
 #| tbl-cap: "Percepción de recompensa al esfuerzo según percepción de recompensa al talento"
+#| echo: false
 esfuerzo <- factor(df_proc$per_effort, levels = 1:5,
                    labels = c("1 · Totalmente en desacuerdo", "2 · En desacuerdo",
                               "3 · Ni de acuerdo ni en desacuerdo", "4 · De acuerdo",
@@ -86,6 +90,7 @@ La @tbl-matriz y la @fig-matriz presentan las correlaciones de Spearman entre am
 ```{r}
 #| label: tbl-matriz
 #| tbl-cap: "Matriz de correlaciones de Spearman"
+#| echo: false
 mi_matriz <- df_proc |>
   select(per_effort, per_talent, estat_subj, estat_fam)  # Variables seleccionadas
 
@@ -99,6 +104,7 @@ sjPlot::tab_corr(mi_matriz,
 ```{r}
 #| label: fig-matriz
 #| fig-cap: "Matriz de correlaciones de Spearman"
+#| echo: false
 corrplot::corrplot(cor(mi_matriz, method = "spearman",
                        use = "complete.obs"),
   method = "color",
