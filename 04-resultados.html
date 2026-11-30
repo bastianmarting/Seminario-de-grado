@@ -267,6 +267,20 @@ p {
 <h2 data-number="4.1" class="anchored" data-anchor-id="análisis-descriptivo-preliminar"><span class="header-section-number">4.1</span> Análisis descriptivo preliminar</h2>
 <p>La <a href="#tbl-prueba-t" class="quarto-xref">Tabla&nbsp;<span>4.1</span></a> presenta la prueba t para muestras pareadas entre ambas percepciones. Con un nivel de significación de 0,05, se rechaza la hipótesis nula de que no hay diferencia entre ambas percepciones (t = 5,78, gl = 2.078, p &lt; 0,001). En la muestra, la percepción de que se recompensa el esfuerzo es en promedio 0,17 puntos más alta que la percepción de que se recompensa el talento (IC 95%: 0,11 a 0,23). Por tanto, existe evidencia estadística de que ambas percepciones difieren entre sí.</p>
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>test_esf_tal <span class="ot">&lt;-</span> <span class="fu">t.test</span>(df_proc<span class="sc">$</span>per_effort, df_proc<span class="sc">$</span>per_talent,</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                       <span class="at">paired =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                       <span class="at">alternative =</span> <span class="st">"two.sided"</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>stats.table <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">tidy</span>(test_esf_tal, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>tabla_t <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Diferencia de medias"</span> <span class="ot">=</span> <span class="fu">round</span>(stats.table<span class="sc">$</span>estimate, <span class="dv">2</span>),</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">t   =</span> <span class="fu">round</span>(stats.table<span class="sc">$</span>statistic, <span class="dv">2</span>),</span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">gl  =</span> stats.table<span class="sc">$</span>parameter,</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">p   =</span> <span class="fu">format.pval</span>(stats.table<span class="sc">$</span>p.value, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">eps =</span> <span class="fl">0.001</span>),</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  <span class="st">"IC 95%"</span> <span class="ot">=</span> <span class="fu">paste</span>(<span class="fu">round</span>(stats.table<span class="sc">$</span>conf.low, <span class="dv">2</span>), <span class="st">"a"</span>, <span class="fu">round</span>(stats.table<span class="sc">$</span>conf.high, <span class="dv">2</span>)),</span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">check.names =</span> <span class="cn">FALSE</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tabla_t, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-prueba-t" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-prueba-t-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -301,6 +315,21 @@ Tabla&nbsp;4.1: Prueba t para muestras pareadas entre la percepción de recompen
 </div>
 <p>Dado que ambas variables son ordinales, se utilizó la correlación de Spearman para medir la asociación entre la percepción de que se recompensa el esfuerzo y la percepción de que se recompensa el talento (<a href="#tbl-cor-esf-tal" class="quarto-xref">Tabla&nbsp;<span>4.2</span></a>). Se observa una asociación positiva, de magnitud moderada y estadísticamente significativa entre ambas variables (r<sub>s</sub> = 0,46; p &lt; 0,001; N = 2.079). Por tanto, dado que p &lt; 0,001, existe evidencia estadística suficiente para rechazar la hipótesis nula. Es decir, quienes perciben en mayor medida que se recompensa el esfuerzo tienden también a percibir que se recompensa el talento. La correlación de Kendall tau-b es menor (τ<sub>b</sub> = 0,40), lo que es esperable, ya que sus valores tienden a ser más pequeños que los de Spearman.</p>
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Seleccionamos las dos variables</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> df_proc<span class="sc">$</span>per_effort</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> df_proc<span class="sc">$</span>per_talent</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculamos Spearman como análisis principal</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>spearman <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(x, y, <span class="at">method =</span> <span class="st">"spearman"</span>, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculamos Kendall tau-b como comparación complementaria</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>kendall <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(x, y, <span class="at">method =</span> <span class="st">"kendall"</span>, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Organizamos los resultados en una tabla</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>resultados <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Coeficiente =</span> <span class="fu">c</span>(<span class="st">"Spearman"</span>, <span class="st">"Kendall tau-b"</span>),</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Resultado =</span> <span class="fu">round</span>(<span class="fu">c</span>(spearman<span class="sc">$</span>estimate, kendall<span class="sc">$</span>estimate), <span class="dv">3</span>),</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">p =</span> <span class="fu">format.pval</span>(<span class="fu">c</span>(spearman<span class="sc">$</span>p.value, kendall<span class="sc">$</span>p.value), <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">eps =</span> <span class="fl">0.001</span>),</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="fu">nrow</span>(df_proc)</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(resultados, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-cor-esf-tal" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cor-esf-tal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -337,8 +366,19 @@ Tabla&nbsp;4.2: Correlación entre la percepción de recompensa al esfuerzo y al
 </figure>
 </div>
 </div>
-<p>La <a href="#tbl-cruce-esf-tal" class="quarto-xref">Tabla&nbsp;<span>4.3</span></a> presenta la distribución conjunta de ambas percepciones.</p>
+<p>La <a href="#tbl-cruce-esf-tal" class="quarto-xref">Tabla&nbsp;<span>4.3</span></a> presenta la distribución conjunta de ambas percepciones. El 44,4% de las personas da la misma respuesta en ambos ítems, el 33,2% percibe más recompensa al esfuerzo que al talento y el 22,4%, más recompensa al talento que al esfuerzo. Además, el 25,5% está de acuerdo o totalmente de acuerdo con ambas afirmaciones, y el 21,5% está en desacuerdo o totalmente en desacuerdo con ambas.</p>
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>esfuerzo <span class="ot">&lt;-</span> <span class="fu">factor</span>(df_proc<span class="sc">$</span>per_effort, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>                   <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1 · Totalmente en desacuerdo"</span>, <span class="st">"2 · En desacuerdo"</span>,</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"3 · Ni de acuerdo ni en desacuerdo"</span>, <span class="st">"4 · De acuerdo"</span>,</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"5 · Totalmente de acuerdo"</span>))</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>talento <span class="ot">&lt;-</span> <span class="fu">factor</span>(df_proc<span class="sc">$</span>per_talent, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>                  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>, <span class="st">"4"</span>, <span class="st">"5"</span>))</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>sjPlot<span class="sc">::</span><span class="fu">tab_xtab</span>(esfuerzo, talento,</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">show.obs =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">show.row.prc =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">show.summary =</span> <span class="cn">FALSE</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-cruce-esf-tal" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-cruce-esf-tal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -346,131 +386,103 @@ Tabla&nbsp;4.3: Percepción de recompensa al esfuerzo según percepción de reco
 </figcaption>
 <div aria-describedby="tbl-cruce-esf-tal-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="cell caption-top table table-sm table-striped small">
-<colgroup>
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-<col style="width: 14%">
-</colgroup>
-<tbody>
-<tr class="odd">
-<th rowspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: italic; font-weight: normal; border-bottom: 1px solid;">esfuerzo</th>
-<th colspan="5" data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: italic; font-weight: normal;">talento</th>
-<th rowspan="2" data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: italic; font-weight: normal; font-weight: bolder; font-style: italic; border-bottom: 1px solid;">Total</th>
+<table style="border-collapse:collapse; border:none;">
+ <tbody><tr>
+ <th style="border-top:double; text-align:center; font-style:italic; font-weight:normal; border-bottom:1px solid;" rowspan="2">esfuerzo</th>
+ <th style="border-top:double; text-align:center; font-style:italic; font-weight:normal;" colspan="5">talento</th>
+ <th style="border-top:double; text-align:center; font-style:italic; font-weight:normal; font-weight:bolder; font-style:italic; border-bottom:1px solid; " rowspan="2">Total</th>
+ </tr>
+ 
+<tr>
+ <td style="border-bottom:1px solid; text-align:center; padding:0.2cm;">1</td>
+ <td style="border-bottom:1px solid; text-align:center; padding:0.2cm;">2</td>
+ <td style="border-bottom:1px solid; text-align:center; padding:0.2cm;">3</td>
+ <td style="border-bottom:1px solid; text-align:center; padding:0.2cm;">4</td>
+ <td style="border-bottom:1px solid; text-align:center; padding:0.2cm;">5</td>
+ </tr>
+ 
+<tr> 
+<td style="padding:0.2cm;  text-align:left; vertical-align:middle;">1 · Totalmente en<br>desacuerdo</td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">124</span><br><span style="color:#333399;">40.3&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">73</span><br><span style="color:#333399;">23.7&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">56</span><br><span style="color:#333399;">18.2&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">35</span><br><span style="color:#333399;">11.4&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">20</span><br><span style="color:#333399;">6.5&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center;  "><span style="color:black;">308</span><br><span style="color:#333399;">100&nbsp;%</span></td> 
 </tr>
-<tr class="even">
-<td style="text-align: center; border-bottom: 1px solid; padding: 0.2cm;">1</td>
-<td style="text-align: center; border-bottom: 1px solid; padding: 0.2cm;">2</td>
-<td style="text-align: center; border-bottom: 1px solid; padding: 0.2cm;">3</td>
-<td style="text-align: center; border-bottom: 1px solid; padding: 0.2cm;">4</td>
-<td style="text-align: center; border-bottom: 1px solid; padding: 0.2cm;">5</td>
+ 
+<tr> 
+<td style="padding:0.2cm;  text-align:left; vertical-align:middle;">2 · En desacuerdo</td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">28</span><br><span style="color:#333399;">6.7&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">221</span><br><span style="color:#333399;">53.3&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">90</span><br><span style="color:#333399;">21.7&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">63</span><br><span style="color:#333399;">15.2&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">13</span><br><span style="color:#333399;">3.1&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center;  "><span style="color:black;">415</span><br><span style="color:#333399;">100&nbsp;%</span></td> 
 </tr>
-<tr class="odd">
-<td style="text-align: left; padding: 0.2cm; vertical-align: middle;">1 · Totalmente en<br>
-desacuerdo</td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">124</span><br>
-<span style="color:#333399;">40.3&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">73</span><br>
-<span style="color:#333399;">23.7&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">56</span><br>
-<span style="color:#333399;">18.2&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">35</span><br>
-<span style="color:#333399;">11.4&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">20</span><br>
-<span style="color:#333399;">6.5&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">308</span><br>
-<span style="color:#333399;">100&nbsp;%</span></td>
+ 
+<tr> 
+<td style="padding:0.2cm;  text-align:left; vertical-align:middle;">3 · Ni de acuerdo ni<br>en desacuerdo</td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">24</span><br><span style="color:#333399;">6.3&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">67</span><br><span style="color:#333399;">17.5&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">207</span><br><span style="color:#333399;">54&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">75</span><br><span style="color:#333399;">19.6&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">10</span><br><span style="color:#333399;">2.6&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center;  "><span style="color:black;">383</span><br><span style="color:#333399;">100&nbsp;%</span></td> 
 </tr>
-<tr class="even">
-<td style="text-align: left; padding: 0.2cm; vertical-align: middle;">2 · En desacuerdo</td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">28</span><br>
-<span style="color:#333399;">6.7&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">221</span><br>
-<span style="color:#333399;">53.3&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">90</span><br>
-<span style="color:#333399;">21.7&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">63</span><br>
-<span style="color:#333399;">15.2&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">13</span><br>
-<span style="color:#333399;">3.1&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">415</span><br>
-<span style="color:#333399;">100&nbsp;%</span></td>
+ 
+<tr> 
+<td style="padding:0.2cm;  text-align:left; vertical-align:middle;">4 · De acuerdo</td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">22</span><br><span style="color:#333399;">4.3&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">76</span><br><span style="color:#333399;">15&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">167</span><br><span style="color:#333399;">32.9&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">211</span><br><span style="color:#333399;">41.6&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">31</span><br><span style="color:#333399;">6.1&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center;  "><span style="color:black;">507</span><br><span style="color:#333399;">100&nbsp;%</span></td> 
 </tr>
-<tr class="odd">
-<td style="text-align: left; padding: 0.2cm; vertical-align: middle;">3 · Ni de acuerdo ni<br>
-en desacuerdo</td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">24</span><br>
-<span style="color:#333399;">6.3&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">67</span><br>
-<span style="color:#333399;">17.5&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">207</span><br>
-<span style="color:#333399;">54&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">75</span><br>
-<span style="color:#333399;">19.6&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">10</span><br>
-<span style="color:#333399;">2.6&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">383</span><br>
-<span style="color:#333399;">100&nbsp;%</span></td>
+ 
+<tr> 
+<td style="padding:0.2cm;  text-align:left; vertical-align:middle;">5 · Totalmente de<br>acuerdo</td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">18</span><br><span style="color:#333399;">3.9&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">53</span><br><span style="color:#333399;">11.4&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">107</span><br><span style="color:#333399;">23&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">128</span><br><span style="color:#333399;">27.5&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center; "><span style="color:black;">160</span><br><span style="color:#333399;">34.3&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center;  "><span style="color:black;">466</span><br><span style="color:#333399;">100&nbsp;%</span></td> 
 </tr>
-<tr class="even">
-<td style="text-align: left; padding: 0.2cm; vertical-align: middle;">4 · De acuerdo</td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">22</span><br>
-<span style="color:#333399;">4.3&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">76</span><br>
-<span style="color:#333399;">15&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">167</span><br>
-<span style="color:#333399;">32.9&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">211</span><br>
-<span style="color:#333399;">41.6&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">31</span><br>
-<span style="color:#333399;">6.1&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">507</span><br>
-<span style="color:#333399;">100&nbsp;%</span></td>
+ 
+<tr> 
+<td style="padding:0.2cm;  border-bottom:double; font-weight:bolder; font-style:italic; text-align:left; vertical-align:middle;">Total</td>
+<td style="padding:0.2cm; text-align:center;   border-bottom:double;"><span style="color:black;">216</span><br><span style="color:#333399;">10.4&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center;   border-bottom:double;"><span style="color:black;">490</span><br><span style="color:#333399;">23.6&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center;   border-bottom:double;"><span style="color:black;">627</span><br><span style="color:#333399;">30.2&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center;   border-bottom:double;"><span style="color:black;">512</span><br><span style="color:#333399;">24.6&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center;   border-bottom:double;"><span style="color:black;">234</span><br><span style="color:#333399;">11.3&nbsp;%</span></td>
+<td style="padding:0.2cm; text-align:center;   border-bottom:double;"><span style="color:black;">2079</span><br><span style="color:#333399;">100&nbsp;%</span></td> 
 </tr>
-<tr class="odd">
-<td style="text-align: left; padding: 0.2cm; vertical-align: middle;">5 · Totalmente de<br>
-acuerdo</td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">18</span><br>
-<span style="color:#333399;">3.9&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">53</span><br>
-<span style="color:#333399;">11.4&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">107</span><br>
-<span style="color:#333399;">23&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">128</span><br>
-<span style="color:#333399;">27.5&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">160</span><br>
-<span style="color:#333399;">34.3&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm;"><span style="color:black;">466</span><br>
-<span style="color:#333399;">100&nbsp;%</span></td>
-</tr>
-<tr class="even">
-<td style="text-align: left; padding: 0.2cm; border-bottom: double; font-weight: bolder; font-style: italic; vertical-align: middle;">Total</td>
-<td style="text-align: center; padding: 0.2cm; border-bottom: double;"><span style="color:black;">216</span><br>
-<span style="color:#333399;">10.4&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm; border-bottom: double;"><span style="color:black;">490</span><br>
-<span style="color:#333399;">23.6&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm; border-bottom: double;"><span style="color:black;">627</span><br>
-<span style="color:#333399;">30.2&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm; border-bottom: double;"><span style="color:black;">512</span><br>
-<span style="color:#333399;">24.6&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm; border-bottom: double;"><span style="color:black;">234</span><br>
-<span style="color:#333399;">11.3&nbsp;%</span></td>
-<td style="text-align: center; padding: 0.2cm; border-bottom: double;"><span style="color:black;">2079</span><br>
-<span style="color:#333399;">100&nbsp;%</span></td>
-</tr>
-</tbody>
-</table>
+ 
+</tbody></table>
 </div>
 </div>
 </figure>
 </div>
 </div>
-<p>La <a href="#tbl-matriz" class="quarto-xref">Tabla&nbsp;<span>4.4</span></a> y la <a href="#fig-matriz" class="quarto-xref">Figura&nbsp;<span>4.1</span></a> presentan las correlaciones de Spearman entre ambas percepciones y el estatus subjetivo propio y de origen.</p>
+<p>La <a href="#tbl-matriz" class="quarto-xref">Tabla&nbsp;<span>4.4</span></a> presenta las correlaciones de Spearman entre ambas percepciones y los factores asociados. Ambas percepciones se asocian de forma positiva, pequeña y estadísticamente significativa con el ingreso del hogar (r<sub>s</sub> = 0,11 con el esfuerzo y 0,12 con el talento; p &lt; 0,001) y con el estatus subjetivo propio (r<sub>s</sub> = 0,12 y 0,13; p &lt; 0,001). Con el estatus de origen, la asociación es positiva, muy pequeña y estadísticamente significativa (r<sub>s</sub> = 0,08 con ambas; p &lt; 0,001). Con el nivel educacional, en cambio, la asociación es muy pequeña y no es estadísticamente significativa (r<sub>s</sub> = 0,04 con ambas; p &gt; 0,05).</p>
+<p>Entre los factores asociados, el estatus propio y el de origen tienen una asociación positiva y grande (r<sub>s</sub> = 0,60). El ingreso se asocia de forma moderada con el estatus propio (r<sub>s</sub> = 0,48) y con el nivel educacional (r<sub>s</sub> = 0,47), y el estatus propio, de forma moderada con el nivel educacional (r<sub>s</sub> = 0,34). Todas estas asociaciones son estadísticamente significativas (p &lt; 0,001). La alta asociación entre el estatus propio y el de origen es consistente con la revisión de colinealidad descrita en Métodos.</p>
 <div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>mi_matriz <span class="ot">&lt;-</span> df_proc <span class="sc">|&gt;</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="st">"Esfuerzo"</span>          <span class="ot">=</span> per_effort,</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Talento"</span>           <span class="ot">=</span> per_talent,</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Ingreso (tramos)"</span>  <span class="ot">=</span> ingresos,</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Estatus propio"</span>    <span class="ot">=</span> estat_subj,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Estatus de origen"</span> <span class="ot">=</span> estat_fam,</span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Nivel educacional"</span> <span class="ot">=</span> educ)</span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>sjPlot<span class="sc">::</span><span class="fu">tab_corr</span>(mi_matriz,</span>
+<span id="cb4-10"><a href="#cb4-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">corr.method =</span> <span class="st">"spearman"</span>,</span>
+<span id="cb4-11"><a href="#cb4-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">na.deletion =</span> <span class="st">"listwise"</span>,</span>
+<span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">triangle =</span> <span class="st">"lower"</span></span>
+<span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copiar al portapapeles" class="code-copy-button"><i class="bi"></i></button></div>
 <div id="tbl-matriz" class="cell quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-tbl figure">
 <figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-matriz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -478,71 +490,84 @@ Tabla&nbsp;4.4: Matriz de correlaciones de Spearman
 </figcaption>
 <div aria-describedby="tbl-matriz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <div class="cell-output-display">
-<table class="cell caption-top table table-sm table-striped small">
-<tbody>
-<tr class="odd">
-<th data-quarto-table-cell-role="th" style="font-style: italic; font-weight: normal; border-top: double black; border-bottom: 1px solid black; padding: 0.2cm">&nbsp;</th>
-<th data-quarto-table-cell-role="th" style="font-style: italic; font-weight: normal; border-top: double black; border-bottom: 1px solid black; padding: 0.2cm">per_effort</th>
-<th data-quarto-table-cell-role="th" style="font-style: italic; font-weight: normal; border-top: double black; border-bottom: 1px solid black; padding: 0.2cm">per_talent</th>
-<th data-quarto-table-cell-role="th" style="font-style: italic; font-weight: normal; border-top: double black; border-bottom: 1px solid black; padding: 0.2cm">estat_subj</th>
-<th data-quarto-table-cell-role="th" style="font-style: italic; font-weight: normal; border-top: double black; border-bottom: 1px solid black; padding: 0.2cm">estat_fam</th>
+<table style="border-collapse:collapse; border:none;">
+<tbody><tr>
+<th style="font-style:italic; font-weight:normal; border-top:double black; border-bottom:1px solid black; padding:0.2cm;">&nbsp;</th>
+<th style="font-style:italic; font-weight:normal; border-top:double black; border-bottom:1px solid black; padding:0.2cm;">Esfuerzo</th>
+<th style="font-style:italic; font-weight:normal; border-top:double black; border-bottom:1px solid black; padding:0.2cm;">Talento</th>
+<th style="font-style:italic; font-weight:normal; border-top:double black; border-bottom:1px solid black; padding:0.2cm;">Ingreso (tramos)</th>
+<th style="font-style:italic; font-weight:normal; border-top:double black; border-bottom:1px solid black; padding:0.2cm;">Estatus propio</th>
+<th style="font-style:italic; font-weight:normal; border-top:double black; border-bottom:1px solid black; padding:0.2cm;">Estatus de origen</th>
+<th style="font-style:italic; font-weight:normal; border-top:double black; border-bottom:1px solid black; padding:0.2cm;">Nivel educacional</th>
 </tr>
-<tr class="even">
-<td style="font-style: italic">per_effort</td>
-<td style="text-align: center; padding: 0.2cm;">&nbsp;</td>
-<td style="text-align: center; padding: 0.2cm;">&nbsp;</td>
-<td style="text-align: center; padding: 0.2cm;">&nbsp;</td>
-<td style="text-align: center; padding: 0.2cm;">&nbsp;</td>
+<tr>
+<td style="font-style:italic;">Esfuerzo</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
 </tr>
-<tr class="odd">
-<td style="font-style: italic">per_talent</td>
-<td style="text-align: center; padding: 0.2cm;">0.460<span style="vertical-align:super;font-size:0.8em;">***</span></td>
-<td style="text-align: center; padding: 0.2cm;">&nbsp;</td>
-<td style="text-align: center; padding: 0.2cm;">&nbsp;</td>
-<td style="text-align: center; padding: 0.2cm;">&nbsp;</td>
+<tr>
+<td style="font-style:italic;">Talento</td>
+<td style="padding:0.2cm; text-align:center;">0.460<span style="vertical-align:super;font-size:0.8em;">***</span></td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
 </tr>
-<tr class="even">
-<td style="font-style: italic">estat_subj</td>
-<td style="text-align: center; padding: 0.2cm;">0.123<span style="vertical-align:super;font-size:0.8em;">***</span></td>
-<td style="text-align: center; padding: 0.2cm;">0.132<span style="vertical-align:super;font-size:0.8em;">***</span></td>
-<td style="text-align: center; padding: 0.2cm;">&nbsp;</td>
-<td style="text-align: center; padding: 0.2cm;">&nbsp;</td>
+<tr>
+<td style="font-style:italic;">Ingreso (tramos)</td>
+<td style="padding:0.2cm; text-align:center;">0.111<span style="vertical-align:super;font-size:0.8em;">***</span></td>
+<td style="padding:0.2cm; text-align:center;">0.121<span style="vertical-align:super;font-size:0.8em;">***</span></td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
 </tr>
-<tr class="odd">
-<td style="font-style: italic">estat_fam</td>
-<td style="text-align: center; padding: 0.2cm;">0.078<span style="vertical-align:super;font-size:0.8em;">***</span></td>
-<td style="text-align: center; padding: 0.2cm;">0.080<span style="vertical-align:super;font-size:0.8em;">***</span></td>
-<td style="text-align: center; padding: 0.2cm;">0.595<span style="vertical-align:super;font-size:0.8em;">***</span></td>
-<td style="text-align: center; padding: 0.2cm;">&nbsp;</td>
+<tr>
+<td style="font-style:italic;">Estatus propio</td>
+<td style="padding:0.2cm; text-align:center;">0.123<span style="vertical-align:super;font-size:0.8em;">***</span></td>
+<td style="padding:0.2cm; text-align:center;">0.132<span style="vertical-align:super;font-size:0.8em;">***</span></td>
+<td style="padding:0.2cm; text-align:center;">0.478<span style="vertical-align:super;font-size:0.8em;">***</span></td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
 </tr>
-<tr class="even">
-<td colspan="5" style="text-align: right; border-bottom: double black; border-top: 1px solid black; font-style: italic; font-size: 0.9em;">Computed correlation used spearman-method with listwise-deletion.</td>
+<tr>
+<td style="font-style:italic;">Estatus de origen</td>
+<td style="padding:0.2cm; text-align:center;">0.078<span style="vertical-align:super;font-size:0.8em;">***</span></td>
+<td style="padding:0.2cm; text-align:center;">0.080<span style="vertical-align:super;font-size:0.8em;">***</span></td>
+<td style="padding:0.2cm; text-align:center;">0.229<span style="vertical-align:super;font-size:0.8em;">***</span></td>
+<td style="padding:0.2cm; text-align:center;">0.595<span style="vertical-align:super;font-size:0.8em;">***</span></td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
 </tr>
-</tbody>
-</table>
+<tr>
+<td style="font-style:italic;">Nivel educacional</td>
+<td style="padding:0.2cm; text-align:center; color:#999999;">0.038<span style="vertical-align:super;font-size:0.8em;"></span></td>
+<td style="padding:0.2cm; text-align:center; color:#999999;">0.038<span style="vertical-align:super;font-size:0.8em;"></span></td>
+<td style="padding:0.2cm; text-align:center;">0.473<span style="vertical-align:super;font-size:0.8em;">***</span></td>
+<td style="padding:0.2cm; text-align:center;">0.339<span style="vertical-align:super;font-size:0.8em;">***</span></td>
+<td style="padding:0.2cm; text-align:center;">0.231<span style="vertical-align:super;font-size:0.8em;">***</span></td>
+<td style="padding:0.2cm; text-align:center;">&nbsp;</td>
+</tr>
+<tr>
+<td colspan="7" style="border-bottom:double black; border-top:1px solid black; font-style:italic; font-size:0.9em; text-align:right;">Computed correlation used spearman-method with listwise-deletion.</td>
+</tr>
+ 
+</tbody></table>
 </div>
 </div>
 </figure>
-</div>
-</div>
-<div class="cell">
-<div class="cell-output-display">
-<div id="fig-matriz" class="quarto-float quarto-figure quarto-figure-center anchored">
-<figure class="quarto-float quarto-float-fig figure">
-<div aria-describedby="fig-matriz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-<img src="04-resultados_files/figure-html/fig-matriz-1.png" class="img-fluid figure-img" width="672">
-</div>
-<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-matriz-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figura&nbsp;4.1: Matriz de correlaciones de Spearman
-</figcaption>
-</figure>
-</div>
 </div>
 </div>
 </section>
 <section id="modelos" class="level2" data-number="4.2">
 <h2 data-number="4.2" class="anchored" data-anchor-id="modelos"><span class="header-section-number">4.2</span> Modelos</h2>
-<p>Presentación de los resultados de los modelos propuestos, con interpretación y conclusiones. En desarrollo el próximo semestre.</p>
+<p>Los modelos de regresión multivariada se estimarán en la siguiente etapa del seminario.</p>
 
 
 <!-- -->
@@ -1622,126 +1647,116 @@ document.addEventListener("DOMContentLoaded", () => {
       </a>
   </div>
 </nav><div class="modal fade" id="quarto-embedded-source-code-modal" tabindex="-1" aria-labelledby="quarto-embedded-source-code-modal-label" aria-hidden="true"><div class="modal-dialog modal-dialog-scrollable"><div class="modal-content"><div class="modal-header"><h5 class="modal-title" id="quarto-embedded-source-code-modal-label">Ejecutar el código</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><div class="">
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Resultados"</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">  message: false</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup-resultados</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sjmisc)</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sjPlot)</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(psych)</span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a>df_proc <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"input"</span>, <span class="st">"data-proc"</span>, <span class="st">"base_proc_ola1.rds"</span>))</span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu">## Análisis descriptivo preliminar</span></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>La @tbl-prueba-t presenta la prueba t para muestras pareadas entre ambas percepciones. Con un nivel de significación de 0,05, se rechaza la hipótesis nula de que no hay diferencia entre ambas percepciones (t = 5,78, gl = 2.078, p &lt; 0,001). En la muestra, la percepción de que se recompensa el esfuerzo es en promedio 0,17 puntos más alta que la percepción de que se recompensa el talento (IC 95%: 0,11 a 0,23). Por tanto, existe evidencia estadística de que ambas percepciones difieren entre sí.</span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-30"><a href="#cb1-30" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-31"><a href="#cb1-31" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-prueba-t</span></span>
-<span id="cb1-32"><a href="#cb1-32" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-33"><a href="#cb1-33" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Prueba t para muestras pareadas entre la percepción de recompensa al esfuerzo y al talento"</span></span>
-<span id="cb1-34"><a href="#cb1-34" aria-hidden="true" tabindex="-1"></a>test_esf_tal <span class="ot">&lt;-</span> <span class="fu">t.test</span>(df_proc<span class="sc">$</span>per_effort, df_proc<span class="sc">$</span>per_talent,</span>
-<span id="cb1-35"><a href="#cb1-35" aria-hidden="true" tabindex="-1"></a>                       <span class="at">paired =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb1-36"><a href="#cb1-36" aria-hidden="true" tabindex="-1"></a>                       <span class="at">alternative =</span> <span class="st">"two.sided"</span>)</span>
-<span id="cb1-37"><a href="#cb1-37" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-38"><a href="#cb1-38" aria-hidden="true" tabindex="-1"></a>stats.table <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">tidy</span>(test_esf_tal, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb1-39"><a href="#cb1-39" aria-hidden="true" tabindex="-1"></a>tabla_t <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb1-40"><a href="#cb1-40" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Diferencia de medias"</span> <span class="ot">=</span> <span class="fu">round</span>(stats.table<span class="sc">$</span>estimate, <span class="dv">2</span>),</span>
-<span id="cb1-41"><a href="#cb1-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">t   =</span> <span class="fu">round</span>(stats.table<span class="sc">$</span>statistic, <span class="dv">2</span>),</span>
-<span id="cb1-42"><a href="#cb1-42" aria-hidden="true" tabindex="-1"></a>  <span class="at">gl  =</span> stats.table<span class="sc">$</span>parameter,</span>
-<span id="cb1-43"><a href="#cb1-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">p   =</span> <span class="fu">format.pval</span>(stats.table<span class="sc">$</span>p.value, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">eps =</span> <span class="fl">0.001</span>),</span>
-<span id="cb1-44"><a href="#cb1-44" aria-hidden="true" tabindex="-1"></a>  <span class="st">"IC 95%"</span> <span class="ot">=</span> <span class="fu">paste</span>(<span class="fu">round</span>(stats.table<span class="sc">$</span>conf.low, <span class="dv">2</span>), <span class="st">"a"</span>, <span class="fu">round</span>(stats.table<span class="sc">$</span>conf.high, <span class="dv">2</span>)),</span>
-<span id="cb1-45"><a href="#cb1-45" aria-hidden="true" tabindex="-1"></a>  <span class="at">check.names =</span> <span class="cn">FALSE</span></span>
-<span id="cb1-46"><a href="#cb1-46" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-47"><a href="#cb1-47" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tabla_t, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>Dado que ambas variables son ordinales, se utilizó la correlación de Spearman para medir la asociación entre la percepción de que se recompensa el esfuerzo y la percepción de que se recompensa el talento (@tbl-cor-esf-tal). Se observa una asociación positiva, de magnitud moderada y estadísticamente significativa entre ambas variables (r~s~ = 0,46; p &lt; 0,001; N = 2.079). Por tanto, dado que p &lt; 0,001, existe evidencia estadística suficiente para rechazar la hipótesis nula. Es decir, quienes perciben en mayor medida que se recompensa el esfuerzo tienden también a percibir que se recompensa el talento. La correlación de Kendall tau-b es menor (τ~b~ = 0,40), lo que es esperable, ya que sus valores tienden a ser más pequeños que los de Spearman.</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-54"><a href="#cb1-54" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-55"><a href="#cb1-55" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-cor-esf-tal</span></span>
-<span id="cb1-56"><a href="#cb1-56" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Correlación entre la percepción de recompensa al esfuerzo y al talento"</span></span>
-<span id="cb1-57"><a href="#cb1-57" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-58"><a href="#cb1-58" aria-hidden="true" tabindex="-1"></a><span class="co"># Seleccionamos las dos variables</span></span>
-<span id="cb1-59"><a href="#cb1-59" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> df_proc<span class="sc">$</span>per_effort</span>
-<span id="cb1-60"><a href="#cb1-60" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> df_proc<span class="sc">$</span>per_talent</span>
-<span id="cb1-61"><a href="#cb1-61" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculamos Spearman como análisis principal</span></span>
-<span id="cb1-62"><a href="#cb1-62" aria-hidden="true" tabindex="-1"></a>spearman <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(x, y, <span class="at">method =</span> <span class="st">"spearman"</span>, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-63"><a href="#cb1-63" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculamos Kendall tau-b como comparación complementaria</span></span>
-<span id="cb1-64"><a href="#cb1-64" aria-hidden="true" tabindex="-1"></a>kendall <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(x, y, <span class="at">method =</span> <span class="st">"kendall"</span>, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-65"><a href="#cb1-65" aria-hidden="true" tabindex="-1"></a><span class="co"># Organizamos los resultados en una tabla</span></span>
-<span id="cb1-66"><a href="#cb1-66" aria-hidden="true" tabindex="-1"></a>resultados <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb1-67"><a href="#cb1-67" aria-hidden="true" tabindex="-1"></a>  <span class="at">Coeficiente =</span> <span class="fu">c</span>(<span class="st">"Spearman"</span>, <span class="st">"Kendall tau-b"</span>),</span>
-<span id="cb1-68"><a href="#cb1-68" aria-hidden="true" tabindex="-1"></a>  <span class="at">Resultado =</span> <span class="fu">round</span>(<span class="fu">c</span>(spearman<span class="sc">$</span>estimate, kendall<span class="sc">$</span>estimate), <span class="dv">3</span>),</span>
-<span id="cb1-69"><a href="#cb1-69" aria-hidden="true" tabindex="-1"></a>  <span class="at">p =</span> <span class="fu">format.pval</span>(<span class="fu">c</span>(spearman<span class="sc">$</span>p.value, kendall<span class="sc">$</span>p.value), <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">eps =</span> <span class="fl">0.001</span>),</span>
-<span id="cb1-70"><a href="#cb1-70" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="fu">nrow</span>(df_proc)</span>
-<span id="cb1-71"><a href="#cb1-71" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-72"><a href="#cb1-72" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(resultados, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb1-73"><a href="#cb1-73" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-74"><a href="#cb1-74" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-75"><a href="#cb1-75" aria-hidden="true" tabindex="-1"></a>La @tbl-cruce-esf-tal presenta la distribución conjunta de ambas percepciones.</span>
-<span id="cb1-76"><a href="#cb1-76" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-79"><a href="#cb1-79" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-80"><a href="#cb1-80" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-cruce-esf-tal</span></span>
-<span id="cb1-81"><a href="#cb1-81" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Percepción de recompensa al esfuerzo según percepción de recompensa al talento"</span></span>
-<span id="cb1-82"><a href="#cb1-82" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-83"><a href="#cb1-83" aria-hidden="true" tabindex="-1"></a>esfuerzo <span class="ot">&lt;-</span> <span class="fu">factor</span>(df_proc<span class="sc">$</span>per_effort, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,</span>
-<span id="cb1-84"><a href="#cb1-84" aria-hidden="true" tabindex="-1"></a>                   <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1 · Totalmente en desacuerdo"</span>, <span class="st">"2 · En desacuerdo"</span>,</span>
-<span id="cb1-85"><a href="#cb1-85" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"3 · Ni de acuerdo ni en desacuerdo"</span>, <span class="st">"4 · De acuerdo"</span>,</span>
-<span id="cb1-86"><a href="#cb1-86" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"5 · Totalmente de acuerdo"</span>))</span>
-<span id="cb1-87"><a href="#cb1-87" aria-hidden="true" tabindex="-1"></a>talento <span class="ot">&lt;-</span> <span class="fu">factor</span>(df_proc<span class="sc">$</span>per_talent, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,</span>
-<span id="cb1-88"><a href="#cb1-88" aria-hidden="true" tabindex="-1"></a>                  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>, <span class="st">"4"</span>, <span class="st">"5"</span>))</span>
-<span id="cb1-89"><a href="#cb1-89" aria-hidden="true" tabindex="-1"></a>sjPlot<span class="sc">::</span><span class="fu">tab_xtab</span>(esfuerzo, talento,</span>
-<span id="cb1-90"><a href="#cb1-90" aria-hidden="true" tabindex="-1"></a>  <span class="at">show.obs =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb1-91"><a href="#cb1-91" aria-hidden="true" tabindex="-1"></a>  <span class="at">show.row.prc =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb1-92"><a href="#cb1-92" aria-hidden="true" tabindex="-1"></a>  <span class="at">show.summary =</span> <span class="cn">FALSE</span></span>
-<span id="cb1-93"><a href="#cb1-93" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-94"><a href="#cb1-94" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-95"><a href="#cb1-95" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-96"><a href="#cb1-96" aria-hidden="true" tabindex="-1"></a>La @tbl-matriz y la @fig-matriz presentan las correlaciones de Spearman entre ambas percepciones y el estatus subjetivo propio y de origen.</span>
-<span id="cb1-97"><a href="#cb1-97" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-100"><a href="#cb1-100" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-101"><a href="#cb1-101" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-matriz</span></span>
-<span id="cb1-102"><a href="#cb1-102" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Matriz de correlaciones de Spearman"</span></span>
-<span id="cb1-103"><a href="#cb1-103" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-104"><a href="#cb1-104" aria-hidden="true" tabindex="-1"></a>mi_matriz <span class="ot">&lt;-</span> df_proc <span class="sc">|&gt;</span></span>
-<span id="cb1-105"><a href="#cb1-105" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(per_effort, per_talent, estat_subj, estat_fam)  <span class="co"># Variables seleccionadas</span></span>
-<span id="cb1-106"><a href="#cb1-106" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-107"><a href="#cb1-107" aria-hidden="true" tabindex="-1"></a>sjPlot<span class="sc">::</span><span class="fu">tab_corr</span>(mi_matriz,</span>
-<span id="cb1-108"><a href="#cb1-108" aria-hidden="true" tabindex="-1"></a>  <span class="at">corr.method =</span> <span class="st">"spearman"</span>,</span>
-<span id="cb1-109"><a href="#cb1-109" aria-hidden="true" tabindex="-1"></a>  <span class="at">na.deletion =</span> <span class="st">"listwise"</span>,</span>
-<span id="cb1-110"><a href="#cb1-110" aria-hidden="true" tabindex="-1"></a>  <span class="at">triangle =</span> <span class="st">"lower"</span></span>
-<span id="cb1-111"><a href="#cb1-111" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-112"><a href="#cb1-112" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-113"><a href="#cb1-113" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-116"><a href="#cb1-116" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
-<span id="cb1-117"><a href="#cb1-117" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: fig-matriz</span></span>
-<span id="cb1-118"><a href="#cb1-118" aria-hidden="true" tabindex="-1"></a><span class="co">#| fig-cap: "Matriz de correlaciones de Spearman"</span></span>
-<span id="cb1-119"><a href="#cb1-119" aria-hidden="true" tabindex="-1"></a><span class="co">#| echo: false</span></span>
-<span id="cb1-120"><a href="#cb1-120" aria-hidden="true" tabindex="-1"></a>corrplot<span class="sc">::</span><span class="fu">corrplot</span>(<span class="fu">cor</span>(mi_matriz, <span class="at">method =</span> <span class="st">"spearman"</span>,</span>
-<span id="cb1-121"><a href="#cb1-121" aria-hidden="true" tabindex="-1"></a>                       <span class="at">use =</span> <span class="st">"complete.obs"</span>),</span>
-<span id="cb1-122"><a href="#cb1-122" aria-hidden="true" tabindex="-1"></a>  <span class="at">method =</span> <span class="st">"color"</span>,</span>
-<span id="cb1-123"><a href="#cb1-123" aria-hidden="true" tabindex="-1"></a>  <span class="at">addCoef.col =</span> <span class="st">"black"</span>,</span>
-<span id="cb1-124"><a href="#cb1-124" aria-hidden="true" tabindex="-1"></a>  <span class="at">tl.col =</span> <span class="st">"black"</span>,</span>
-<span id="cb1-125"><a href="#cb1-125" aria-hidden="true" tabindex="-1"></a>  <span class="at">type =</span> <span class="st">"lower"</span>,</span>
-<span id="cb1-126"><a href="#cb1-126" aria-hidden="true" tabindex="-1"></a>  <span class="at">diag =</span> <span class="cn">FALSE</span></span>
-<span id="cb1-127"><a href="#cb1-127" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb1-128"><a href="#cb1-128" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
-<span id="cb1-129"><a href="#cb1-129" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-130"><a href="#cb1-130" aria-hidden="true" tabindex="-1"></a><span class="fu">## Modelos</span></span>
-<span id="cb1-131"><a href="#cb1-131" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-132"><a href="#cb1-132" aria-hidden="true" tabindex="-1"></a>Presentación de los resultados de los modelos propuestos, con interpretación y conclusiones. En desarrollo el próximo semestre.</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5" data-shortcodes="false"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> "Resultados"</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="an">execute:</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="co">  echo: false</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="co">  warning: false</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co">  message: false</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb5-10"><a href="#cb5-10" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-11"><a href="#cb5-11" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: setup-resultados</span></span>
+<span id="cb5-12"><a href="#cb5-12" aria-hidden="true" tabindex="-1"></a><span class="co">#| include: false</span></span>
+<span id="cb5-13"><a href="#cb5-13" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb5-14"><a href="#cb5-14" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb5-15"><a href="#cb5-15" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sjmisc)</span>
+<span id="cb5-16"><a href="#cb5-16" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sjPlot)</span>
+<span id="cb5-17"><a href="#cb5-17" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(corrplot)</span>
+<span id="cb5-18"><a href="#cb5-18" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(psych)</span>
+<span id="cb5-19"><a href="#cb5-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-20"><a href="#cb5-20" aria-hidden="true" tabindex="-1"></a>df_proc <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(here<span class="sc">::</span><span class="fu">here</span>(<span class="st">"input"</span>, <span class="st">"data-proc"</span>, <span class="st">"base_proc_ola1.rds"</span>))</span>
+<span id="cb5-21"><a href="#cb5-21" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-22"><a href="#cb5-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-23"><a href="#cb5-23" aria-hidden="true" tabindex="-1"></a><span class="fu">## Análisis descriptivo preliminar</span></span>
+<span id="cb5-24"><a href="#cb5-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-25"><a href="#cb5-25" aria-hidden="true" tabindex="-1"></a>La @tbl-prueba-t presenta la prueba t para muestras pareadas entre ambas percepciones. Con un nivel de significación de 0,05, se rechaza la hipótesis nula de que no hay diferencia entre ambas percepciones (t = 5,78, gl = 2.078, p &lt; 0,001). En la muestra, la percepción de que se recompensa el esfuerzo es en promedio 0,17 puntos más alta que la percepción de que se recompensa el talento (IC 95%: 0,11 a 0,23). Por tanto, existe evidencia estadística de que ambas percepciones difieren entre sí.</span>
+<span id="cb5-26"><a href="#cb5-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-29"><a href="#cb5-29" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-30"><a href="#cb5-30" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-prueba-t</span></span>
+<span id="cb5-31"><a href="#cb5-31" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Prueba t para muestras pareadas entre la percepción de recompensa al esfuerzo y al talento"</span></span>
+<span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>test_esf_tal <span class="ot">&lt;-</span> <span class="fu">t.test</span>(df_proc<span class="sc">$</span>per_effort, df_proc<span class="sc">$</span>per_talent,</span>
+<span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>                       <span class="at">paired =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a>                       <span class="at">alternative =</span> <span class="st">"two.sided"</span>)</span>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-36"><a href="#cb5-36" aria-hidden="true" tabindex="-1"></a>stats.table <span class="ot">&lt;-</span> broom<span class="sc">::</span><span class="fu">tidy</span>(test_esf_tal, <span class="at">conf.int =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb5-37"><a href="#cb5-37" aria-hidden="true" tabindex="-1"></a>tabla_t <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb5-38"><a href="#cb5-38" aria-hidden="true" tabindex="-1"></a>  <span class="st">"Diferencia de medias"</span> <span class="ot">=</span> <span class="fu">round</span>(stats.table<span class="sc">$</span>estimate, <span class="dv">2</span>),</span>
+<span id="cb5-39"><a href="#cb5-39" aria-hidden="true" tabindex="-1"></a>  <span class="at">t   =</span> <span class="fu">round</span>(stats.table<span class="sc">$</span>statistic, <span class="dv">2</span>),</span>
+<span id="cb5-40"><a href="#cb5-40" aria-hidden="true" tabindex="-1"></a>  <span class="at">gl  =</span> stats.table<span class="sc">$</span>parameter,</span>
+<span id="cb5-41"><a href="#cb5-41" aria-hidden="true" tabindex="-1"></a>  <span class="at">p   =</span> <span class="fu">format.pval</span>(stats.table<span class="sc">$</span>p.value, <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">eps =</span> <span class="fl">0.001</span>),</span>
+<span id="cb5-42"><a href="#cb5-42" aria-hidden="true" tabindex="-1"></a>  <span class="st">"IC 95%"</span> <span class="ot">=</span> <span class="fu">paste</span>(<span class="fu">round</span>(stats.table<span class="sc">$</span>conf.low, <span class="dv">2</span>), <span class="st">"a"</span>, <span class="fu">round</span>(stats.table<span class="sc">$</span>conf.high, <span class="dv">2</span>)),</span>
+<span id="cb5-43"><a href="#cb5-43" aria-hidden="true" tabindex="-1"></a>  <span class="at">check.names =</span> <span class="cn">FALSE</span></span>
+<span id="cb5-44"><a href="#cb5-44" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-45"><a href="#cb5-45" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(tabla_t, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-46"><a href="#cb5-46" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-47"><a href="#cb5-47" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-48"><a href="#cb5-48" aria-hidden="true" tabindex="-1"></a>Dado que ambas variables son ordinales, se utilizó la correlación de Spearman para medir la asociación entre la percepción de que se recompensa el esfuerzo y la percepción de que se recompensa el talento (@tbl-cor-esf-tal). Se observa una asociación positiva, de magnitud moderada y estadísticamente significativa entre ambas variables (r~s~ = 0,46; p &lt; 0,001; N = 2.079). Por tanto, dado que p &lt; 0,001, existe evidencia estadística suficiente para rechazar la hipótesis nula. Es decir, quienes perciben en mayor medida que se recompensa el esfuerzo tienden también a percibir que se recompensa el talento. La correlación de Kendall tau-b es menor (τ~b~ = 0,40), lo que es esperable, ya que sus valores tienden a ser más pequeños que los de Spearman.</span>
+<span id="cb5-49"><a href="#cb5-49" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-52"><a href="#cb5-52" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-53"><a href="#cb5-53" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-cor-esf-tal</span></span>
+<span id="cb5-54"><a href="#cb5-54" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Correlación entre la percepción de recompensa al esfuerzo y al talento"</span></span>
+<span id="cb5-55"><a href="#cb5-55" aria-hidden="true" tabindex="-1"></a><span class="co"># Seleccionamos las dos variables</span></span>
+<span id="cb5-56"><a href="#cb5-56" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> df_proc<span class="sc">$</span>per_effort</span>
+<span id="cb5-57"><a href="#cb5-57" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> df_proc<span class="sc">$</span>per_talent</span>
+<span id="cb5-58"><a href="#cb5-58" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculamos Spearman como análisis principal</span></span>
+<span id="cb5-59"><a href="#cb5-59" aria-hidden="true" tabindex="-1"></a>spearman <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(x, y, <span class="at">method =</span> <span class="st">"spearman"</span>, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-60"><a href="#cb5-60" aria-hidden="true" tabindex="-1"></a><span class="co"># Calculamos Kendall tau-b como comparación complementaria</span></span>
+<span id="cb5-61"><a href="#cb5-61" aria-hidden="true" tabindex="-1"></a>kendall <span class="ot">&lt;-</span> <span class="fu">cor.test</span>(x, y, <span class="at">method =</span> <span class="st">"kendall"</span>, <span class="at">exact =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-62"><a href="#cb5-62" aria-hidden="true" tabindex="-1"></a><span class="co"># Organizamos los resultados en una tabla</span></span>
+<span id="cb5-63"><a href="#cb5-63" aria-hidden="true" tabindex="-1"></a>resultados <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb5-64"><a href="#cb5-64" aria-hidden="true" tabindex="-1"></a>  <span class="at">Coeficiente =</span> <span class="fu">c</span>(<span class="st">"Spearman"</span>, <span class="st">"Kendall tau-b"</span>),</span>
+<span id="cb5-65"><a href="#cb5-65" aria-hidden="true" tabindex="-1"></a>  <span class="at">Resultado =</span> <span class="fu">round</span>(<span class="fu">c</span>(spearman<span class="sc">$</span>estimate, kendall<span class="sc">$</span>estimate), <span class="dv">3</span>),</span>
+<span id="cb5-66"><a href="#cb5-66" aria-hidden="true" tabindex="-1"></a>  <span class="at">p =</span> <span class="fu">format.pval</span>(<span class="fu">c</span>(spearman<span class="sc">$</span>p.value, kendall<span class="sc">$</span>p.value), <span class="at">digits =</span> <span class="dv">3</span>, <span class="at">eps =</span> <span class="fl">0.001</span>),</span>
+<span id="cb5-67"><a href="#cb5-67" aria-hidden="true" tabindex="-1"></a>  <span class="at">N =</span> <span class="fu">nrow</span>(df_proc)</span>
+<span id="cb5-68"><a href="#cb5-68" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-69"><a href="#cb5-69" aria-hidden="true" tabindex="-1"></a>knitr<span class="sc">::</span><span class="fu">kable</span>(resultados, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb5-70"><a href="#cb5-70" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-71"><a href="#cb5-71" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-72"><a href="#cb5-72" aria-hidden="true" tabindex="-1"></a>La @tbl-cruce-esf-tal presenta la distribución conjunta de ambas percepciones. El 44,4% de las personas da la misma respuesta en ambos ítems, el 33,2% percibe más recompensa al esfuerzo que al talento y el 22,4%, más recompensa al talento que al esfuerzo. Además, el 25,5% está de acuerdo o totalmente de acuerdo con ambas afirmaciones, y el 21,5% está en desacuerdo o totalmente en desacuerdo con ambas.</span>
+<span id="cb5-73"><a href="#cb5-73" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-76"><a href="#cb5-76" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-77"><a href="#cb5-77" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-cruce-esf-tal</span></span>
+<span id="cb5-78"><a href="#cb5-78" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Percepción de recompensa al esfuerzo según percepción de recompensa al talento"</span></span>
+<span id="cb5-79"><a href="#cb5-79" aria-hidden="true" tabindex="-1"></a><span class="co">#| html-table-processing: none</span></span>
+<span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a>esfuerzo <span class="ot">&lt;-</span> <span class="fu">factor</span>(df_proc<span class="sc">$</span>per_effort, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,</span>
+<span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a>                   <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1 · Totalmente en desacuerdo"</span>, <span class="st">"2 · En desacuerdo"</span>,</span>
+<span id="cb5-82"><a href="#cb5-82" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"3 · Ni de acuerdo ni en desacuerdo"</span>, <span class="st">"4 · De acuerdo"</span>,</span>
+<span id="cb5-83"><a href="#cb5-83" aria-hidden="true" tabindex="-1"></a>                              <span class="st">"5 · Totalmente de acuerdo"</span>))</span>
+<span id="cb5-84"><a href="#cb5-84" aria-hidden="true" tabindex="-1"></a>talento <span class="ot">&lt;-</span> <span class="fu">factor</span>(df_proc<span class="sc">$</span>per_talent, <span class="at">levels =</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>,</span>
+<span id="cb5-85"><a href="#cb5-85" aria-hidden="true" tabindex="-1"></a>                  <span class="at">labels =</span> <span class="fu">c</span>(<span class="st">"1"</span>, <span class="st">"2"</span>, <span class="st">"3"</span>, <span class="st">"4"</span>, <span class="st">"5"</span>))</span>
+<span id="cb5-86"><a href="#cb5-86" aria-hidden="true" tabindex="-1"></a>sjPlot<span class="sc">::</span><span class="fu">tab_xtab</span>(esfuerzo, talento,</span>
+<span id="cb5-87"><a href="#cb5-87" aria-hidden="true" tabindex="-1"></a>  <span class="at">show.obs =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-88"><a href="#cb5-88" aria-hidden="true" tabindex="-1"></a>  <span class="at">show.row.prc =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb5-89"><a href="#cb5-89" aria-hidden="true" tabindex="-1"></a>  <span class="at">show.summary =</span> <span class="cn">FALSE</span></span>
+<span id="cb5-90"><a href="#cb5-90" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-91"><a href="#cb5-91" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-92"><a href="#cb5-92" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-93"><a href="#cb5-93" aria-hidden="true" tabindex="-1"></a>La @tbl-matriz presenta las correlaciones de Spearman entre ambas percepciones y los factores asociados. Ambas percepciones se asocian de forma positiva, pequeña y estadísticamente significativa con el ingreso del hogar (r~s~ = 0,11 con el esfuerzo y 0,12 con el talento; p &lt; 0,001) y con el estatus subjetivo propio (r~s~ = 0,12 y 0,13; p &lt; 0,001). Con el estatus de origen, la asociación es positiva, muy pequeña y estadísticamente significativa (r~s~ = 0,08 con ambas; p &lt; 0,001). Con el nivel educacional, en cambio, la asociación es muy pequeña y no es estadísticamente significativa (r~s~ = 0,04 con ambas; p &gt; 0,05).</span>
+<span id="cb5-94"><a href="#cb5-94" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-95"><a href="#cb5-95" aria-hidden="true" tabindex="-1"></a>Entre los factores asociados, el estatus propio y el de origen tienen una asociación positiva y grande (r~s~ = 0,60). El ingreso se asocia de forma moderada con el estatus propio (r~s~ = 0,48) y con el nivel educacional (r~s~ = 0,47), y el estatus propio, de forma moderada con el nivel educacional (r~s~ = 0,34). Todas estas asociaciones son estadísticamente significativas (p &lt; 0,001). La alta asociación entre el estatus propio y el de origen es consistente con la revisión de colinealidad descrita en Métodos.</span>
+<span id="cb5-96"><a href="#cb5-96" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-99"><a href="#cb5-99" aria-hidden="true" tabindex="-1"></a><span class="in">```{r}</span></span>
+<span id="cb5-100"><a href="#cb5-100" aria-hidden="true" tabindex="-1"></a><span class="co">#| label: tbl-matriz</span></span>
+<span id="cb5-101"><a href="#cb5-101" aria-hidden="true" tabindex="-1"></a><span class="co">#| tbl-cap: "Matriz de correlaciones de Spearman"</span></span>
+<span id="cb5-102"><a href="#cb5-102" aria-hidden="true" tabindex="-1"></a><span class="co">#| html-table-processing: none</span></span>
+<span id="cb5-103"><a href="#cb5-103" aria-hidden="true" tabindex="-1"></a>mi_matriz <span class="ot">&lt;-</span> df_proc <span class="sc">|&gt;</span></span>
+<span id="cb5-104"><a href="#cb5-104" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(<span class="st">"Esfuerzo"</span>          <span class="ot">=</span> per_effort,</span>
+<span id="cb5-105"><a href="#cb5-105" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Talento"</span>           <span class="ot">=</span> per_talent,</span>
+<span id="cb5-106"><a href="#cb5-106" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Ingreso (tramos)"</span>  <span class="ot">=</span> ingresos,</span>
+<span id="cb5-107"><a href="#cb5-107" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Estatus propio"</span>    <span class="ot">=</span> estat_subj,</span>
+<span id="cb5-108"><a href="#cb5-108" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Estatus de origen"</span> <span class="ot">=</span> estat_fam,</span>
+<span id="cb5-109"><a href="#cb5-109" aria-hidden="true" tabindex="-1"></a>         <span class="st">"Nivel educacional"</span> <span class="ot">=</span> educ)</span>
+<span id="cb5-110"><a href="#cb5-110" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-111"><a href="#cb5-111" aria-hidden="true" tabindex="-1"></a>sjPlot<span class="sc">::</span><span class="fu">tab_corr</span>(mi_matriz,</span>
+<span id="cb5-112"><a href="#cb5-112" aria-hidden="true" tabindex="-1"></a>  <span class="at">corr.method =</span> <span class="st">"spearman"</span>,</span>
+<span id="cb5-113"><a href="#cb5-113" aria-hidden="true" tabindex="-1"></a>  <span class="at">na.deletion =</span> <span class="st">"listwise"</span>,</span>
+<span id="cb5-114"><a href="#cb5-114" aria-hidden="true" tabindex="-1"></a>  <span class="at">triangle =</span> <span class="st">"lower"</span></span>
+<span id="cb5-115"><a href="#cb5-115" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb5-116"><a href="#cb5-116" aria-hidden="true" tabindex="-1"></a><span class="in">```</span></span>
+<span id="cb5-117"><a href="#cb5-117" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-118"><a href="#cb5-118" aria-hidden="true" tabindex="-1"></a><span class="fu">## Modelos</span></span>
+<span id="cb5-119"><a href="#cb5-119" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-120"><a href="#cb5-120" aria-hidden="true" tabindex="-1"></a>Los modelos de regresión multivariada se estimarán en la siguiente etapa del seminario.</span>
 </code></pre></div><button title="Copiar al portapapeles" class="code-copy-button" data-in-quarto-modal=""><i class="bi"></i></button></div>
 </div></div></div></div></div>
 </div> <!-- /content -->
