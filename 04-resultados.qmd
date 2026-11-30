@@ -39,6 +39,7 @@ tabla_t <- data.frame(
   check.names = FALSE
 )
 knitr::kable(tabla_t, row.names = FALSE)
+tabla_t
 ```
 
 Dado que ambas variables son ordinales, se utilizó la correlación de Spearman para medir la asociación entre la percepción de que se recompensa el esfuerzo y la percepción de que se recompensa el talento (@tbl-cor-esf-tal). Se observa una asociación positiva, de magnitud moderada y estadísticamente significativa entre ambas variables (r~s~ = 0,46; p < 0,001; N = 2.079). Por tanto, dado que p < 0,001, existe evidencia estadística suficiente para rechazar la hipótesis nula. Es decir, quienes perciben en mayor medida que se recompensa el esfuerzo tienden también a percibir que se recompensa el talento. La correlación de Kendall tau-b es menor (τ~b~ = 0,40), lo que es esperable, ya que sus valores tienden a ser más pequeños que los de Spearman.
