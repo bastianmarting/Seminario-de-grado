@@ -25,6 +25,36 @@ st_options(lang = "es", footnote = NA, dfSummary.silent = TRUE)
 num <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",")
 ```
 
+```{r}
+#| label: setup-tablas
+#| include: false
+library(dplyr)
+library(summarytools)
+df_proc <- readRDS(here::here("input", "data-proc", "base_proc_ola1.rds"))
+st_options(lang = "es", footnote = NA, dfSummary.silent = TRUE)
+
+# tabla tipo dfSummary sin la columna de perdidos
+tabla_var <- function(datos) {
+  if (knitr::is_html_output()) {
+    print(dfSummary(datos, na.col = FALSE, decimal.mark = ",", max.string.width = 30),
+          method = "render", headings = FALSE, footnote = NA)
+  } else {
+    t_pdf <- dfSummary(datos, na.col = FALSE, graph.col = FALSE, decimal.mark = ",",
+                       style = "grid", plain.ascii = FALSE)
+    knitr::asis_output(paste(capture.output(print(t_pdf, headings = FALSE, footnote = NA)),
+                             collapse = "\n"))
+  }
+}
+```
+
+```{=html}
+<style>
+.st-table td:nth-child(2) { white-space: pre-line; max-width: 11em; }
+.st-table > tbody > tr > td, .st-table table, .st-table table tr, .st-table table td {
+  background: transparent !important; box-shadow: none !important; }
+.st-table img { max-width: none !important; }
+</style>
+```
 ## Datos
 
 Para el estudio, se utilizarán los datos de la encuesta "Economía Moral de la Meritocracia y Preferencias Redistributivas" del proyecto Fondecyt 1160921, llevada a cabo en abril 2016 - marzo 2020. Los análisis se basan en datos de la primera ola, recopilados entre el 25 de noviembre de 2019 y el 8 de enero de 2020. La muestra no es probabilística. Se construyó con cuotas de sexo, edad y nivel educacional, basadas en la encuesta CEP de 2019 [@castillo_et_al_multidimensional_merit_beliefs_2023, p. 461]. Esta encuesta tiene una muestra de N = 2.236, incluyendo residentes de 54 comunas de Chile. La base no incluye ponderadores. Y, contempla un cuestionario de 37 preguntas aplicado de manera online mediante Qualtrics. Los encuestados responden preguntas sobre temas como tolerancia a la desigualdad, importancia para surgir en la vida, igualitarismo, percepciones y preferencias en meritocracia, entre otros.
@@ -40,38 +70,16 @@ Las variables dependientes son la percepción de que en Chile se recompensa el e
 `La @tbl-descriptivos presenta los estadísticos descriptivos de todas las variables del estudio.
 
 ```{r}
-#| label: tbl-descriptivos
-#| tbl-cap: "Estadísticos descriptivos de las variables del estudio (N = 2.079)"
-#| echo: false
-#| column: page
+#| label: tbl-dependientes
+#| tbl-cap: "Estadísticos descriptivos de las variables dependientes"
 #| html-table-processing: none
-library(dplyr)
-library(summarytools)
-st_options(lang = "es", footnote = NA, dfSummary.silent = TRUE)
-
-tabla_df <- readRDS(here::here("input", "data-proc", "base_proc_ola1.rds")) %>%
-  dplyr::select(
-    "Percepción de recompensa al esfuerzo" = per_effort,
-    "Percepción de recompensa al talento"  = per_talent,
-    "Ingreso del hogar"                    = ingresos_f,
-    "Estatus social subjetivo"             = estat_subj,
-    "Movilidad social subjetiva"           = movilidad,
-    "Nivel educacional"                    = educ_f,
-    "Sexo"                                 = sexo_f,
-    "Edad"                                 = edad_f,
-    "Versión de la batería"                = version_f
-  )
-
-if (knitr::is_html_output()) {
-  print(dfSummary(tabla_df, decimal.mark = ",", max.string.width = 40),
-        method = "render", headings = FALSE, footnote = NA)
-} else {
-  tabla_pdf <- dfSummary(tabla_df, decimal.mark = ",", graph.col = FALSE,
-                         style = "grid", plain.ascii = FALSE)
-  knitr::asis_output(paste(capture.output(print(tabla_pdf, headings = FALSE, footnote = NA)),
-                           collapse = "\n"))
-}
+df_proc %>%
+  dplyr::select("Percepción de recompensa al esfuerzo" = per_effort,
+                "Percepción de recompensa al talento"  = per_talent) %>%
+  tabla_var()
 ```
+
+*Nota*: N = 2.079. Ninguna variable tiene datos perdidos.
 
 ### Variables independientes
 
@@ -83,9 +91,36 @@ La movilidad social subjetiva se construye con la variable de estatus subjetivo 
 
 El nivel educacional se mide con el mayor nivel alcanzado, en 10 categorías. Se recodifica según el último nivel completado, con base en la Clasificación Internacional Normalizada de la Educación [@statistics_clasificacion_2013], como en @iturra-sanhueza_social_2026. Las categorías son 3 tramos de secundaria alta o menos (hasta media completa, además de la educación técnica o universitaria incompleta) de referencia, terciaria de ciclo corto (técnica completa) y terciaria o más (universitaria completa o postgrado). Los niveles inferiores a la secundaria alta se agrupan con ella por poca cantidad de casos (8,8% en total). Se trata como variable categórica, porque la distancia entre niveles no es necesariamente la misma.
 
+```{r}
+#| label: tbl-independientes
+#| tbl-cap: "Estadísticos descriptivos de las variables independientes"
+#| html-table-processing: none
+df_proc %>%
+  dplyr::select("Ingreso del hogar"          = ingresos_f,
+                "Estatus social subjetivo"   = estat_subj,
+                "Movilidad social subjetiva" = movilidad,
+                "Nivel educacional"          = educ_f) %>%
+  tabla_var()
+```
+
+*Nota*: N = 2.079. Ninguna variable tiene datos perdidos.
+
 ### Variables de control
 
 La variable de sexo es dicotómica donde (1) es hombre y (2) es mujer, se recodifica a variable dummy, donde (0) es hombre, la cual se utilizará como categoría de referencia y (1) es mujer. La edad es una variable categórica dividida en cinco tramos (18-24, 25-34, 35-44, 45-54 y 55 o más), y se utilizará el primer tramo como categoría de referencia. Además, se incluye la versión de la batería de meritocracia, que se presentó en tres órdenes distintos asignados al azar [@castillo_et_al_multidimensional_merit_beliefs_2023, p. 462].
+
+```{r}
+#| label: tbl-control
+#| tbl-cap: "Estadísticos descriptivos de las variables de control"
+#| html-table-processing: none
+df_proc %>%
+  dplyr::select("Sexo"                  = sexo_f,
+                "Edad"                  = edad_f,
+                "Versión de la batería" = version_f) %>%
+  tabla_var()
+```
+
+*Nota*: N = 2.079. Ninguna variable tiene datos perdidos.
 
 ## Métodos
 
