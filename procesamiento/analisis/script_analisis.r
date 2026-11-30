@@ -13,8 +13,10 @@ pacman::p_load(tidyverse,
                summarytools,
                ggplot2,
                dplyr,
-               hrbrthemes) 
-
+               hrbrthemes,
+               broom,
+               rempsyc,
+               flextable)
 
 
 muestra_final <- readRDS("input/data-proc/base_proc_ola1.rds")

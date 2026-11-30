@@ -20,7 +20,7 @@ df_proc <- readRDS(here::here("input", "data-proc", "base_proc_ola1.rds"))
 
 ## Análisis descriptivo preliminar
 
-**La @tbl-prueba-t presenta la prueba t para muestras pareadas entre ambas percepciones. Con un nivel de significación de 0,05, se rechaza la hipótesis nula de que no hay diferencia entre ambas percepciones (t = 5,78, gl = 2.078, p < 0,001). En la muestra, la percepción de que se recompensa el esfuerzo es en promedio 0,17 puntos más alta que la percepción de que se recompensa el talento (IC 95%: 0,11 a 0,23). Por tanto, existe evidencia estadística de que ambas percepciones difieren entre sí.**
+La @tbl-prueba-t presenta la prueba t para muestras pareadas entre ambas percepciones. Con un nivel de significación de 0,05, se rechaza la hipótesis nula de que no hay diferencia entre ambas percepciones (t = 5,78, gl = 2.078, p < 0,001). En la muestra, la percepción de que se recompensa el esfuerzo es en promedio 0,17 puntos más alta que la percepción de que se recompensa el talento (IC 95%: 0,11 a 0,23). Por tanto, existe evidencia estadística de que ambas percepciones difieren entre sí.
 
 ```{r}
 #| label: tbl-prueba-t
@@ -30,45 +30,44 @@ test_esf_tal <- t.test(df_proc$per_effort, df_proc$per_talent,
                        alternative = "two.sided")
 
 stats.table <- broom::tidy(test_esf_tal, conf.int = TRUE)
-if (knitr::is_html_output()) {
-  rempsyc::nice_table(stats.table, broom = "t.test")
-} else {
-  knitr::kable(stats.table)
-}
+tabla_t <- data.frame(
+  "Diferencia de medias" = round(stats.table$estimate, 2),
+  t   = round(stats.table$statistic, 2),
+  gl  = stats.table$parameter,
+  p   = format.pval(stats.table$p.value, digits = 3, eps = 0.001),
+  "IC 95%" = paste(round(stats.table$conf.low, 2), "a", round(stats.table$conf.high, 2)),
+  check.names = FALSE
+)
+knitr::kable(tabla_t, row.names = FALSE)
 ```
 
-**Dado que ambas variables son ordinales, se utilizó la correlación de Spearman para medir la asociación entre la percepción de que se recompensa el esfuerzo y la percepción de que se recompensa el talento (@tbl-cor-esf-tal). Se observa una asociación positiva, de magnitud moderada y estadísticamente significativa entre ambas variables (r~s~ = 0,46; p < 0,001; N = 2.079). Por tanto, dado que p < 0,001, existe evidencia estadística suficiente para rechazar la hipótesis nula. Es decir, quienes perciben en mayor medida que se recompensa el esfuerzo tienden también a percibir que se recompensa el talento. La correlación de Kendall tau-b es menor (τ~b~ = 0,40), lo que es esperable, ya que sus valores tienden a ser más pequeños que los de Spearman.**
-
+Dado que ambas variables son ordinales, se utilizó la correlación de Spearman para medir la asociación entre la percepción de que se recompensa el esfuerzo y la percepción de que se recompensa el talento (@tbl-cor-esf-tal). Se observa una asociación positiva, de magnitud moderada y estadísticamente significativa entre ambas variables (r~s~ = 0,46; p < 0,001; N = 2.079). Por tanto, dado que p < 0,001, existe evidencia estadística suficiente para rechazar la hipótesis nula. Es decir, quienes perciben en mayor medida que se recompensa el esfuerzo tienden también a percibir que se recompensa el talento. La correlación de Kendall tau-b es menor (τ~b~ = 0,40), lo que es esperable, ya que sus valores tienden a ser más pequeños que los de Spearman.
 
 ```{r}
 #| label: tbl-cor-esf-tal
 #| tbl-cap: "Correlación entre la percepción de recompensa al esfuerzo y al talento"
-#| echo: false
 # Seleccionamos las dos variables
 x <- df_proc$per_effort
 y <- df_proc$per_talent
 # Calculamos Spearman como análisis principal
 spearman <- cor.test(x, y, method = "spearman", exact = FALSE)
-# Calculamos Kendall tau-b  comparación complementaria
+# Calculamos Kendall tau-b como comparación complementaria
 kendall <- cor.test(x, y, method = "kendall", exact = FALSE)
-# una tabla
+# Organizamos los resultados en una tabla
 resultados <- data.frame(
   Coeficiente = c("Spearman", "Kendall tau-b"),
   Resultado = round(c(spearman$estimate, kendall$estimate), 3),
   p = format.pval(c(spearman$p.value, kendall$p.value), digits = 3, eps = 0.001),
   N = nrow(df_proc)
 )
-#mostrar tabla
 knitr::kable(resultados, row.names = FALSE)
 ```
 
-@tbl-cruce-esf-tal
+La @tbl-cruce-esf-tal presenta la distribución conjunta de ambas percepciones.
 
 ```{r}
 #| label: tbl-cruce-esf-tal
 #| tbl-cap: "Percepción de recompensa al esfuerzo según percepción de recompensa al talento"
-#| echo: false
-
 esfuerzo <- factor(df_proc$per_effort, levels = 1:5,
                    labels = c("1 · Totalmente en desacuerdo", "2 · En desacuerdo",
                               "3 · Ni de acuerdo ni en desacuerdo", "4 · De acuerdo",
@@ -82,12 +81,11 @@ sjPlot::tab_xtab(esfuerzo, talento,
 )
 ```
 
-@tbl-matriz
+La @tbl-matriz y la @fig-matriz presentan las correlaciones de Spearman entre ambas percepciones y el estatus subjetivo propio y de origen.
 
 ```{r}
 #| label: tbl-matriz
-#| tbl-cap: Matriz de correlaciones Spearman
-#| echo: false
+#| tbl-cap: "Matriz de correlaciones de Spearman"
 mi_matriz <- df_proc |>
   select(per_effort, per_talent, estat_subj, estat_fam)  # Variables seleccionadas
 
@@ -98,11 +96,9 @@ sjPlot::tab_corr(mi_matriz,
 )
 ```
 
-@fig-matriz 
 ```{r}
 #| label: fig-matriz
 #| fig-cap: "Matriz de correlaciones de Spearman"
-#| echo: false
 corrplot::corrplot(cor(mi_matriz, method = "spearman",
                        use = "complete.obs"),
   method = "color",
@@ -113,11 +109,6 @@ corrplot::corrplot(cor(mi_matriz, method = "spearman",
 )
 ```
 
-
-
-
 ## Modelos
-Presentacion de los resultados de los modelos propuestos, con interpretacion y conclusiones.
-En desarrollo próximo semestre ...
 
-
+Presentación de los resultados de los modelos propuestos, con interpretación y conclusiones. En desarrollo el próximo semestre.

@@ -14,6 +14,9 @@ library(here)
 library(dplyr)
 library(ggplot2)
 library(summarytools)
+library(broom)
+library(rempsyc)
+library(flextable)
 
 knitr::opts_chunk$set(fig.align = "center")
 
