@@ -8,7 +8,6 @@ execute:
 ```{r}
 #| label: setup-resultados
 #| include: false
-library(pacman)
 library(dplyr)
 library(ggplot2)
 library(sjmisc)
@@ -19,14 +18,9 @@ library(psych)
 df_proc <- readRDS(here::here("input", "data-proc", "base_proc_ola1.rds"))
 ```
 
-## Análisis descriptivo preeliminar
+## Análisis descriptivo preliminar
 
-
-
-Comparación entre esfuerzo y talento
-diferencia de medias. 
-
-Correlación entre las dos dependientes
+@tbl-cor-esf-tal
 
 ```{r}
 #| label: tbl-cor-esf-tal
@@ -49,7 +43,7 @@ resultados <- data.frame(
 knitr::kable(resultados, row.names = FALSE)
 ```
 
-
+@tbl-cruce-esf-tal
 
 ```{r}
 #| label: tbl-cruce-esf-tal
@@ -67,25 +61,22 @@ sjPlot::tab_xtab(esfuerzo, talento,
 )
 ```
 
-Descriptivos bivariados por factor
-
-Correlaciones entre las independientes
-    matriz de correlaciones
-
+@tbl-matriz
 
 ```{r}
 #| label: tbl-matriz
+#| tbl-cap: Matriz de correlaciones Spearman
 mi_matriz <- df_proc |>
   select(per_effort, per_talent, estat_subj, estat_fam)  # Variables seleccionadas
 
 sjPlot::tab_corr(mi_matriz,
   corr.method = "spearman",
   na.deletion = "listwise",
-  triangle = "lower",
-  title = "Matriz de correlaciones de Spearman"
+  triangle = "lower"
 )
 ```
 
+@fig-matriz 
 ```{r}
 #| label: fig-matriz
 #| fig-cap: "Matriz de correlaciones de Spearman"

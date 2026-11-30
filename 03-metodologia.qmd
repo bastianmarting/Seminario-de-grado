@@ -88,7 +88,8 @@ La encuesta tiene dos puntos fuertes en relación con la investigación de merit
 
 Al ser aplicado de manera online no probabilístico, excluye a personas que no usan internet, y subrepresenta a las personas de menor nivel educacional. Por esto, los resultados no se generalizan a la población y se interpretan como asociaciones dentro de la muestra. 
 
- ### Percepciones de esfuerzo y talento
+## Variables
+### Percepciones de esfuerzo y talento
 
 Las variables dependientes son la percepción de que en Chile se recompensa el esfuerzo donde se pregunta: "Quienes más se esfuerzan logran obtener mayores recompensas que quienes se esfuerzan menos" y la percepción de que se recompensa el talento "Quienes poseen más talento logran obtener mayores recompensas que quienes poseen menos talento". Ambas se miden de en un ítem tipo Likert de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo) y provienen del instrumento de @castillo_et_al_multidimensional_merit_beliefs_2023 [pp. 461-462]. Como cada percepción se mide con un solo ítem, no es posible estimar su confiabilidad. Como se puede ver en la @tbl-control, la batería se aplicó en tres versiones con distinto orden de los ítems, asignadas al azar [@castillo_et_al_multidimensional_merit_beliefs_2023, p. 462], que se reúnen en una sola variable para cada percepción. Se puede ver las frecuencias @tbl-dependientes.
 

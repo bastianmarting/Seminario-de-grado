@@ -35,14 +35,18 @@ jobs:
 
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
-          packages: |
+         packages: |
             any::knitr
             any::rmarkdown
-              any::here
+            any::here
             any::tidyverse
             any::summarytools
             any::ggplot2
             any::dplyr
+            any::sjmisc
+            any::sjPlot
+            any::corrplot
+            any::psych
 
       - name: Render
         run: quarto render
