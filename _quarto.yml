@@ -75,10 +75,9 @@ format:
     include-after-body:
       - includes/logo-link.html   # Enlaces adicionales (logo clicable y descarga ZIP)
       - includes/citefix.html     # Corrige estilos de citas
-      - includes/renumber.html    # Reajusta numeracion de figuras/tablas si es necesario
+      #- includes/renumber.html    # Reajusta numeracion de figuras/tablas si es necesario
       - includes/code-toggle.html # Boton global para mostrar/ocultar bloques de codigo
       - includes/toc-enhance.html # Sincroniza el resaltado del TOC en el margen
-      - includes/renumber.html
 
 
   pdf:
