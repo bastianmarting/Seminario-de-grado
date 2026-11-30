@@ -1,5 +1,4 @@
 ﻿---
-title: "index"
 number-sections: false
 numbered: false
 format:
@@ -22,7 +21,7 @@ div[data-when-format="pdf"] { display: none !important; }
 </style>
 ```
 
-[<strong>Palabras clave:</strong> ]{.keywords-line}Sociología, Desigualdades, Meritocracia, Educación, Percepciones meritocráticas, Talento, Esfuerzo, Chile
+[<strong>Palabras clave:</strong>]{.keywords-line}Sociología, Desigualdades, Meritocracia, Educación, Percepciones meritocráticas, Talento, Esfuerzo, Chile
 :::
 
 # Abstract {.unnumbered}

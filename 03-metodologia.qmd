@@ -11,26 +11,18 @@ execute:
 #| include: false
 library(knitr)
 library(here)
-
-knitr::opts_chunk$set(
-  fig.align = "center",
-  fig.width = 8,
-  fig.height = 5,
-  out.width = "80%"
-)
-library(tidyverse)
+library(dplyr)
+library(ggplot2)
 library(summarytools)
-library(here)
 
-# 1. Cargar la base de datos procesada
+knitr::opts_chunk$set(fig.align = "center")
+
 df_proc <- readRDS(here("input", "data-proc", "base_proc_ola1.rds"))
 
-# 2. Configurar opciones globales de summarytools
-st_options(
-  style = "rmarkdown",
-  dfSummary.silent = TRUE,
-  footnote = NA
-)
+st_options(lang = "es", footnote = NA, dfSummary.silent = TRUE)
+
+# decimales y comas
+num <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",")
 ```
 
 ## Datos
@@ -40,41 +32,58 @@ Para el estudio, se utilizarán los datos de la encuesta "Economía Moral de la 
 La encuesta tiene dos puntos fuertes en relación con la investigación de meritocracia. Incluye percepciones y preferencias meritocráticas y junto a este, factores no meritocráticos, lo que permite dimensionar el concepto más allá de las creencias y también separa el concepto en sus dos dimensiones, el talento y esfuerzo. Se utiliza la primera ola, ya que es la única que incluye ingresos del hogar, y se responde a preguntas de meritocracia.
 
 Al ser aplicado de manera online no probabilístico, excluye a personas que no usan internet, y subrepresenta a las personas de menor nivel educacional. Por esto, los resultados no se generalizan a la población y se interpretan como asociaciones dentro de la muestra.
+## Variables
+### Percepciones de esfuerzo y talento
 
-## Variables dependientes: Percepciones de esfuerzo y talento
-
-Las variables dependientes son la percepción de que en Chile se recompensa el esfuerzo donde se pregunta: "Quienes más se esfuerzan logran obtener mayores recompensas que quienes se esfuerzan menos" y la percepción de que se recompensa el talento "Quienes poseen más talento logran obtener mayores recompensas que quienes poseen menos talento". Ambas se miden de en un ítem tipo Likert de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo) y provienen del instrumento de @castillo_et_al_multidimensional_merit_beliefs_2023 [pp. 461-462]. Como cada percepción se mide con un solo ítem, no es posible estimar su confiabilidad. La batería se aplicó en tres versiones con distinto orden de los ítems, asignadas al azar [@castillo_et_al_multidimensional_merit_beliefs_2023, p. 462], que se reúnen en una sola variable para cada percepción. Se puede ver los descriptivos de ambas variables en la @tbl-dependientes.
+Las variables dependientes son la percepción de que en Chile se recompensa el esfuerzo donde se pregunta: "Quienes más se esfuerzan logran obtener mayores recompensas que quienes se esfuerzan menos" y la percepción de que se recompensa el talento "Quienes poseen más talento logran obtener mayores recompensas que quienes poseen menos talento". Ambas se miden de en un ítem tipo Likert de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo) y provienen del instrumento de @castillo_et_al_multidimensional_merit_beliefs_2023 [pp. 461-462]. Como cada percepción se mide con un solo ítem, no es posible estimar su confiabilidad. La batería se aplicó en tres versiones con distinto orden de los ítems, asignadas al azar [@castillo_et_al_multidimensional_merit_beliefs_2023, p. 462], que se reúnen en una sola variable para cada percepción. Se puede ver los descriptivos de ambas variables en la @tbl-distribucion.
 
 ```{r}
-#| label: tbl-dependientes
-#| tbl-cap: "Estadísticos descriptivos: Variables Dependientes"
-#| echo: false
-#| results: asis
+#| label: fig-distribucion
+#| fig-cap: "Distribución de la percepción de recompensa al esfuerzo y al talento (%)"
+#| fig-width: 9
+#| fig-height: 2.6
+#| out-width: "100%"
+niveles <- c("Totalmente en desacuerdo", "En desacuerdo",
+             "Ni de acuerdo ni en desacuerdo", "De acuerdo", "Totalmente de acuerdo")
+colores <- c("#d6393a", "#f28383", "#d4d4d4", "#6aabf1", "#1b64be")  # desacuerdo, neutro, acuerdo
 
-df_dependientes <- df_proc %>%
-  dplyr::select(
-    "Percepción de recompensa al esfuerzo" = per_effort,
-    "Percepción de recompensa al talento"  = per_talent
-  )
+dist <- bind_rows(
+  data.frame(item = "Esfuerzo", valor = df_proc$per_effort),
+  data.frame(item = "Talento",  valor = df_proc$per_talent)
+) %>%
+  count(item, valor) %>%
+  group_by(item) %>%
+  mutate(pct       = 100 * n / sum(n),
+         respuesta = factor(niveles[valor], levels = rev(niveles)),
+         item      = factor(item, levels = c("Talento", "Esfuerzo"))) %>%  # esfuerzo arriba
+  ungroup()
 
-print(
-  dfSummary(df_dependientes, valid.col = FALSE, na.col = FALSE, graph.col = FALSE),
-  method = "pander",
-  headings = FALSE
-)
+ggplot(dist, aes(x = pct, y = item, fill = respuesta)) +
+  geom_col(width = 0.6, color = "white", linewidth = 0.6) +
+  geom_text(aes(label = paste0(num(pct, 0), "%"),
+                color = valor %in% c(1, 5), group = respuesta),
+            position = position_stack(vjust = 0.5), size = 3.3, show.legend = FALSE) +
+  scale_fill_manual(values = setNames(colores, niveles), breaks = niveles, name = NULL) +
+  scale_color_manual(values = c(`TRUE` = "white", `FALSE` = "#191919"), guide = "none") +
+  scale_x_continuous(expand = c(0, 0)) +
+  labs(x = NULL, y = NULL) +
+  guides(fill = guide_legend(nrow = 1)) +
+  theme_minimal(base_size = 11) +
+  theme(legend.position = "top", legend.text = element_text(size = 8),
+        panel.grid = element_blank(), axis.text.x = element_blank())
 ```
 
-## Variables independientes
+### Variables independientes
 
 El nivel socioeconómico se mide con el ingreso líquido mensual del hogar, en 14 tramos. Se recodificará siguiendo la estrategia de estimar diferencias entre grupos de ingreso en lugar de un coeficiente único [@mac_baroz_merit_des_2024, p. 13], porque no se puede construir quintiles de ingreso per cápita al no preguntar por el número de integrantes del hogar. Los tramos se agrupan en cuatro categorías: ingresos bajos (hasta \$448.000, referencia), medio-bajos (\$448.001 a \$1.000.000), medio-altos (\$1.000.001 a \$2.000.000) y altos (más de \$2.000.000). Esta última se aproxima al 10% de mayores ingresos que distinguen @iturra-sanhueza_social_2026. Esto permite capturar a la clase profesional-directiva y medias-altas, pero no estrictamente a la gran élite económica [@atria_et_al_elites_meritocracia_2020]
 
-El estatus social subjetivo que se mide como una escala de autoubicación de 11 puntos donde se pregunta: "En Chile, hay grupos que tienden a ubicarse en los niveles más altos y grupos que tienden a ubicarse en los niveles más bajos de la sociedad. Usando la escala presentada, donde 0 es el nivel más bajo y 10 el nivel más alto, ¿dónde se ubicaría usted en la sociedad chilena?". En la cual valores más altos significan mayor estatus social percibido. Para poner a prueba la hipótesis de moderación se **algo hay que hacer y no sé que es** **que es la interaccion multiplicativa** 
+El estatus social subjetivo que se mide como una escala de autoubicación de 11 puntos donde se pregunta: "En Chile, hay grupos que tienden a ubicarse en los niveles más altos y grupos que tienden a ubicarse en los niveles más bajos de la sociedad. Usando la escala presentada, donde 0 es el nivel más bajo y 10 el nivel más alto, ¿dónde se ubicaría usted en la sociedad chilena?". En la cual valores más altos significan mayor estatus social percibido. Para poner a prueba la hipótesis de moderación se **algo hay que hacer y no sé que es** **que es la interaccion multiplicativa**
 
-La movilidad social subjetiva se construye con la variable de estatus subjetivo propio y el de la familia de origen, el ítem menciona: '"Y pensando en la familia en la que usted creció, ¿dónde se ubicarían ellos en esta escala?", de 0 a 10'. Siguiendo a @mijs_belief_2022 [p. 134] y @kwon_access_2026 [p. 1008], ambas escalas se agruparán en bajo (0 a 3), medio (4 a 6) y alto (7 a 10) y se cruzan. Quienes quedan en un nivel superior al de su familia se clasifican como ascendentes, quienes quedan en uno inferior como descendentes y quienes se mantienen como inmóviles.
+La movilidad social subjetiva se construye con la variable de estatus subjetivo propio y el de la familia de origen, el ítem menciona: '"Y pensando en la familia en la que usted creció, ¿dónde se ubicarían ellos en esta escala?", de 0 a 10'. Siguiendo a @mijs_belief_2022 \[p. 134\] y @kwon_access_2026 [p. 1008], ambas escalas se agruparán en bajo (0 a 3), medio (4 a 6) y alto (7 a 10) y se cruzan. Quienes quedan en un nivel superior al de su familia se clasifican como ascendentes, quienes quedan en uno inferior como descendentes y quienes se mantienen como inmóviles.
 
 El nivel educacional se mide con el mayor nivel alcanzado, en 10 categorías. Se recodifica según el último nivel completado, con base en la Clasificación Internacional Normalizada de la Educación [@statistics_clasificacion_2013], como en @iturra-sanhueza_social_2026. Las categorías son 3 tramos de secundaria alta o menos (hasta media completa, además de la educación técnica o universitaria incompleta) de referencia, terciaria de ciclo corto (técnica completa) y terciaria o más (universitaria completa o postgrado). Los niveles inferiores a la secundaria alta se agrupan con ella por poca cantidad de casos (8,8% en total). Se trata como variable categórica, porque la distancia entre niveles no es necesariamente la misma.
 
-## Variables de control
+### Variables de control
 
 La variable de sexo es dicotómica donde (1) es hombre y (2) es mujer, se recodifica a variable dummy, donde (0) es hombre, la cual se utilizará como categoría de referencia y (1) es mujer. La edad es una variable categórica dividida en cinco tramos (18-24, 25-34, 35-44, 45-54 y 55 o más), y se utilizará el primer tramo como categoría de referencia. Además, se incluye la versión de la batería de meritocracia, que se presentó en tres órdenes distintos asignados al azar [@castillo_et_al_multidimensional_merit_beliefs_2023, p. 462].
 
@@ -86,8 +95,8 @@ Para contrastar las hipótesis, estimará una regresión lineal multivariante en
 
 Las hipótesis se contrastan con pruebas de Wald, que evalúan si el coeficiente de cada factor es igual en la ecuación del esfuerzo y en la del talento ($H_0: \beta_{esfuerzo} = \beta_{talento}$). Esta prueba equivale a una regresión de la diferencia entre ambas percepciones (esfuerzo menos talento), en que un coeficiente positivo indica una asociación mayor con el esfuerzo y uno negativo, con el talento, siendo la prueba empírica directa del aporte central de este estudio.
 
-Dado que  movilidad y estatus subjetivo están relacionados, la colinealidad entre ambos se evaluará con e**l factor de inflación de la varianza (VIF)**. Por ello, $H_3$ se contrastará en dos especificaciones. Primero, sin estatus propio, reflejando el ascenso general, y después con estatus propio, aislando la diferencia de origen, considerándose respaldada si la ventaja del esfuerzo aparece en ambas.
+Dado que movilidad y estatus subjetivo están relacionados, la colinealidad entre ambos se evaluará con e**l factor de inflación de la varianza (VIF)**. Por ello, $H_3$ se contrastará en dos especificaciones. Primero, sin estatus propio, reflejando el ascenso general, y después con estatus propio, aislando la diferencia de origen, considerándose respaldada si la ventaja del esfuerzo aparece en ambas.
 
- Los análisis se realizan en R y se usará la librería *lavaan* para las regresiones lineales multivariantes y ordinales, junto con la robustez del modelo.
+Los análisis se realizan en R y se usará la librería *lavaan* para las regresiones lineales multivariantes y ordinales, junto con la robustez del modelo.
 
 • El análisis descriptivo previo, incluyendo la correlación entre las percepciones de esfuerzo y de talento.

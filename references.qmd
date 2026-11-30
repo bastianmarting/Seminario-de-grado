@@ -1,8 +1,8 @@
 ---
-title: "Referencias"
 suppress-bibliography: false
 number-sections: false
 ---
+# Referencias {.unnumbered}
 
 ::: {#refs}
 :::

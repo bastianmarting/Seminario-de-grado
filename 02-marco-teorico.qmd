@@ -1,10 +1,7 @@
 ---
 title: "Antecedentes conceptuales y empíricos"
 ---
-
-## Marco conceptual
-
-### Meritocracia: concepto y debate
+## Meritocracia: concepto y debate
 
 En la sociología el mérito es un tipo de merecimiento propio de la justicia distributiva, que depende de las normas, valores y objetivos de prácticas sociales particulares [@pavel_merit_2024]. El concepto de meritocracia se populariza con @young_1964 como una sátira a una sociedad gobernada por élites, sustentada en la fórmula mérito = inteligencia + esfuerzo (M = I + E). La idea supone la igualdad de oportunidades, en la cual los individuos, a través del esfuerzo y el talento, pueden lograr movilidad social y éxito en ciertas esferas sociales, dejando de lado factores no meritocráticos como el género, la clase social o el origen familiar [@wooldridge_aristocracy_2021]. El concepto ofrece así, una base moral para la asignación de bienes escasos, ya que recompensa lo que las personas hacen, en proporción a su desempeño [@mijs_unfulfillable_2016]. Según @mijs_unfulfillable_2016, la meritocracia se compone de tres elementos fundamentales: las carreras abiertas al talento, las oportunidades educativas adaptadas a la capacidad natural y el logro, en lugar de la adscripción, como base de la desigualdad social.
 
@@ -20,13 +17,13 @@ En el estudio de las creencias meritocráticas se distinguen dos enfoques, por u
 
 Si el discurso meritocrático permite legitimar la posición propia, la percepción de que la sociedad recompensa el mérito no es independiente del lugar que las personas ocupan en la estructura social, y como el esfuerzo y el talento son criterios distintos, ese lugar podría asociarse de manera diferente con cada uno.
 
-#### Talento y esfuerzo
+## Talento y esfuerzo
 
 El talento y el esfuerzo son los dos componentes del mérito en la fórmula de @young_1964, y son también las explicaciones más comunes del éxito y del fracaso [@weiner_attributional_1985, p. 549]. Sin embargo, no se sostienen en la misma base de merecimiento, ya que el esfuerzo se percibe como algo que depende de las personas, mientras que el talento ocupa una posición ambigua entre el logro y la herencia. Al explicar el éxito escolar, por ejemplo, las personas en Flandes no separan los factores meritocráticos de los no meritocráticos, sino lo que puede manejar el individuo, el esfuerzo, de lo que viene dado, el talento y el origen social [@spruyt_talent_esfuerzo_social_background_2015, p. 104]. Por ello, percibir que la sociedad recompensa el esfuerzo implica creer que las recompensas dependen de lo que las personas hacen, mientras que percibir que recompensa el talento implica creer que dependen de lo que las personas tienen.
 
 Además, las personas pueden percibir el esfuerzo y el talento de distintas maneras, ya sea según su importancia para salir adelante, como explicación de la pobreza y la riqueza, o como explicación de la propia posición. Esta investigación se centra en la percepción de que la sociedad recompensa a quienes poseen más talento y a quienes más se esfuerzan [@castillo_merit_perc_pref_2019; @castillo_perceptions_2025]. A continuación se analizan ambos criterios por separado.
 
-##### Talento
+### Talento
 
 En esta investigación, el talento se entiende como una noción de sentido común sobre las capacidades que las personas tienen, sin pronunciarse sobre si estas son innatas o adquiridas. Por ello, interesa qué reconocen las personas como talento cuando evalúan si la sociedad lo recompensa. De esta manera, se presentan tres distinciones, si este es innato o adquirido, si es una capacidad individual o una ventaja de origen reconocida como capacidad, y si confiere merecimiento de la misma forma que el esfuerzo.
 
@@ -40,7 +37,7 @@ Las personas también recurren al talento para justificar su propia posición, e
 
 En conjunto, estos relatos muestran que el criterio que se enfatiza para justificar la propia posición depende tanto de la posición que se ocupa como de la socialización en instituciones como las escuelas de élite o el mundo empresarial [@friedman_meaning_2024; @warikoo_legitimating_2014; @atria_et_al_elites_meritocracia_2020]. Además, como muestra el caso de las élites chilenas, lo que se entiende por talento varía, por lo que al evaluar si la sociedad lo recompensa las personas pueden estar pensando en cualidades distintas, lo que constituye una limitación para interpretar esta percepción. Como se trata de relatos de personas que ocupan objetivamente posiciones aventajadas, se retoman en la sección sobre nivel socioeconómico, y su relación con la forma en que las personas se ubican a sí mismas se discute en la sección sobre estatus social subjetivo.
 
-##### Esfuerzo
+### Esfuerzo
 
 El rasgo que distingue al esfuerzo es que se percibe bajo el control de las personas. La teoría de la atribución no mide la percepción de que la sociedad recompensa el esfuerzo, pero permite entender qué implica explicar un resultado por él. Las personas buscan las causas de sus éxitos y fracasos para comprender su entorno y orientar sus acciones, y suelen atribuir el éxito a una alta capacidad y al trabajo duro, y el fracaso a una baja capacidad y a la falta de esfuerzo [@weiner_attributional_1985]. Estas causas se clasifican según su locus, su estabilidad y su controlabilidad. El esfuerzo y la capacidad son causas internas, pero solo el esfuerzo se considera controlable, y es esta controlabilidad la que lleva a juzgar a una persona como responsable de sus resultados, ya sea al evaluar a otros o a uno mismo [@schrader_school_2015; @davis_learning_2017]. Así, el esfuerzo depende en mayor medida de la voluntad y la motivación de las personas [@franetovic_concepciones_2017a, p. 5], y el control es uno de los criterios con que se juzga lo que otros merecen [@meuleman_desert_carin_2020].
 
@@ -54,11 +51,11 @@ En Chile, las trayectorias están marcadas por relatos de esfuerzo, que operan c
 
 Percibir que la sociedad recompensa el esfuerzo se alinea con los relatos sobre la responsabilidad individual y el merecimiento moral [@castillo_perceptions_2025]. En Chile, esta es la percepción que más se asocia con la legitimación de la desigualdad, ya que se asocia con aceptar que el acceso a la salud, la educación y las pensiones dependa del ingreso [@castillo_perceptions_2025; @castillo_justification_desigualdades_pensiones_clases_2026]. Por ser el criterio que permite presentar una posición como obra propia, el esfuerzo es el que se espera que se asocie más con la forma en que las personas se ubican y con la trayectoria que recorrieron.
 
-### Factores asociados a la percepción de que se recompensa el esfuerzo y el talento
+## Factores asociados a la percepción de que se recompensa el esfuerzo y el talento
 
 Las creencias sobre el funcionamiento de la desigualdad se forman a partir de experiencias socialmente situadas. Según @mijs_inequality_2018, propone entender estas creencias como un problema de inferencia causal donde las personas observan resultados desiguales e inducen las fuerzas que los producen a partir de la información disponible en sus espacios inferenciales cotidianos, como escuelas, barrios y lugares de trabajo. Cuando estos entornos son socialmente homogéneos, reducen la exposición a experiencias contrapuestas que evidencien barreras estructurales, generando una tendencia a sobreestimar el peso de las acciones y del esfuerzo individual. De este modo, si en una posición aventajada el entorno inmediato valida el éxito principalmente a través del mérito individual y oculta las ventajas de origen, es esperable que el sujeto infiera que la sociedad chilena en su conjunto distribuye las recompensas bajo esa misma lógica, limitando las explicaciones estructurales tradicionales.
 
-#### Nivel socioeconómico
+### Nivel socioeconómico
 
 El nivel socioeconómico refiere a la posición de una persona según su ingreso, su educación y su ocupación [@li_community_2021, p. 478]. En este estudio se aborda con el ingreso del hogar, y la educación se trata en una sección aparte. El ingreso permite identificar a quienes ocupan las posiciones más altas, algo que la autoubicación no permite, porque en Chile tiende hacia el centro [@castillo_todos_clase_media_2013].
 
@@ -74,7 +71,7 @@ De esta manera, en posiciones altas las ventajas tenderían a reconocerse como t
 
 > $H_1$: Pertenecer a un hogar de altos ingresos, en comparación con uno de ingresos bajos, se asocia de forma más positiva con la percepción de que en Chile se recompensa el talento que con la percepción de que se recompensa el esfuerzo.
 
-#### Estatus social subjetivo
+### Estatus social subjetivo
 
 A diferencia del nivel socioeconómico, el estatus social subjetivo refiere a cómo las personas se ubican a sí mismas en la jerarquía social, lo que puede no coincidir con su posición objetiva [@davis_status_1956, p. 154]. Como las personas se comparan con su entorno cercano, la mayoría se ubica en el medio [@evans_images_1992, p. 465]. En Chile, quienes tienen un mayor estatus objetivo tienden a subestimar su posición [@castillo_todos_clase_media_2013].
 
@@ -92,7 +89,7 @@ De esta manera, el estatus subjetivo se legitima sobre todo mediante el esfuerzo
 >
 > $H_{2b}$: La ventaja del esfuerzo sobre el talento en la asociación con el estatus social subjetivo disminuye a medida que aumenta el ingreso del hogar.
 
-#### Movilidad social subjetiva
+### Movilidad social subjetiva
 
 La movilidad social subjetiva refiere a cómo las personas evalúan su posición actual en comparación con la de la familia en la que crecieron. Se usa la medida subjetiva y no la objetiva porque la movilidad incide en las creencias en la medida en que las personas la experimentan como real [@mijs_belief_2022, pp. 132, 138].
 
@@ -108,7 +105,7 @@ De esta manera, en Chile entre las personas que se ubican en el mismo nivel, qui
 
 > $H_3$: Experimentar movilidad social subjetiva ascendente, en comparación con no experimentar movilidad, se asocia de forma más positiva con la percepción de que en Chile se recompensa el esfuerzo que con la percepción de que se recompensa el talento.
 
-#### Nivel educacional
+### Nivel educacional
 
 La educación ocupa un lugar central en la meritocracia. Según la teoría de la meritocracia basada en la educación, la selección social depende cada vez más del logro individual y de las credenciales educativas [@goldthorpe_myth_2003, p. 234].
 
@@ -122,7 +119,7 @@ Entonces, se plantea que la educación haría más crítica ambas percepciones, 
 
 > $H_4$: La asociación negativa del nivel educacional es más débil con la percepción de que en Chile se recompensa el talento que con la percepción de que se recompensa el esfuerzo.
 
-#### Sexo y edad
+### Sexo y edad
 
 Respecto del sexo, no existe consenso sobre su relación con la percepción de meritocracia. Los hombres creen en mayor medida que se recompensan los logros [@duru-bellat_variations_2012, p. 233], pero en Chile la evidencia no es consistente. Con datos de 2016, las mujeres perciben menos meritocracia [@plaza_networked_2026, p. 35] o no se diferencian de los hombres [@iturrasanhueza_estatus_2019, p. 70]. Con datos de 2018, perciben más que se recompensan tanto el esfuerzo como el talento [@iturra-sanhueza_social_2026, Tabla S3]. De todas maneras, en la escuela, al menos en matemáticas y entre estudiantes de alto desempeño, los docentes tienden a atribuir el éxito de los niños en mayor medida a su capacidad, que el de las niñas cuyo éxito se explica con mayor frecuencia por el esfuerzo [@fennema_teachers_1990; @espinoza_attributional_2014]. El logro sin esfuerzo aparente también se asocia con la masculinidad [@jackson_sat_2009; @jackson_smart_2015]. Entre estudiantes chilenos, los hombres dan más importancia al talento y menos al esfuerzo que las mujeres para obtener buenas notas [@retamales_rol_2024, pp. 39, 45]. Si las personas infieren cómo funciona la sociedad a partir de su experiencia, los hombres podrían percibir relativamente más que se recompensa el talento. Sin embargo, entre adultos de Flandes, hombres y mujeres no se diferencian en cómo explican el éxito escolar [@spruyt_talent_esfuerzo_social_background_2015, p. 106].
 

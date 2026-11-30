@@ -78,6 +78,8 @@ format:
       - includes/renumber.html    # Reajusta numeracion de figuras/tablas si es necesario
       - includes/code-toggle.html # Boton global para mostrar/ocultar bloques de codigo
       - includes/toc-enhance.html # Sincroniza el resaltado del TOC en el margen
+      - includes/renumber.html
+
 
   pdf:
     pdf-engine: xelatex          # Requiere LaTeX con soporte para fuentes OpenType
@@ -112,7 +114,6 @@ execute:
 lang: es
 
 crossref:
-  chapters: false
   eq-prefix: Ecuación
   fig-prefix: Figura
   fig-title: Figura
