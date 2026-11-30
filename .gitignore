@@ -4,7 +4,9 @@ _book/
 _site/
 .DS_Store
 docs/
-_freeze/
+input/data-orig/
+input/data-proc/*.rds
+*.sav
 *.Rmd
 *.utf8.md
 *.knit.md
