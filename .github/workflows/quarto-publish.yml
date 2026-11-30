@@ -41,6 +41,8 @@ jobs:
               any::here
             any::tidyverse
             any::summarytools
+            any::ggplot2
+            any::dplyr
 
       - name: Render
         run: quarto render

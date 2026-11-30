@@ -5,12 +5,100 @@ execute:
   warning: false
   message: false
 ---
+```{r}
+#| label: setup-resultados
+#| include: false
+if (!requireNamespace("pacman", quietly = TRUE)) install.packages("pacman")
+pacman::p_load(
+  dplyr,       # Para trabajar con los datos
+  ggplot2,     # Para crear gráficos
+  sjmisc,      # Para explorar frecuencias
+  sjPlot,      # Para tablas de correlación
+  corrplot,    # Para visualizar matrices de correlación
+  psych        # Para contar casos por pares
+)
+df_proc <- readRDS(here::here("input", "data-proc", "base_proc_ola1.rds"))
+```
+
 ## Análisis descriptivo preeliminar
 
 
 
+Comparación entre esfuerzo y talento
+diferencia de medias. 
+
+Correlación entre las dos dependientes
+
+```{r}
+#| label: tbl-cor-esf-tal
+#| tbl-cap: "Correlación entre la percepción de recompensa al esfuerzo y al talento"
+# Seleccionamos las dos variables
+x <- df_proc$per_effort
+y <- df_proc$per_talent
+# Calculamos Spearman como análisis principal
+spearman <- cor.test(x, y, method = "spearman", exact = FALSE)
+# Calculamos Kendall tau-b  comparación complementaria
+kendall <- cor.test(x, y, method = "kendall", exact = FALSE)
+# una tabla
+resultados <- data.frame(
+  Coeficiente = c("Spearman", "Kendall tau-b"),
+  Resultado = round(c(spearman$estimate, kendall$estimate), 3),
+  p = format.pval(c(spearman$p.value, kendall$p.value), digits = 3, eps = 0.001),
+  N = nrow(df_proc)
+)
+#mostrar tabla
+knitr::kable(resultados, row.names = FALSE)
+```
 
 
+
+```{r}
+#| label: tbl-cruce-esf-tal
+#| tbl-cap: "Percepción de recompensa al esfuerzo según percepción de recompensa al talento"
+esfuerzo <- factor(df_proc$per_effort, levels = 1:5,
+                   labels = c("1 · Totalmente en desacuerdo", "2 · En desacuerdo",
+                              "3 · Ni de acuerdo ni en desacuerdo", "4 · De acuerdo",
+                              "5 · Totalmente de acuerdo"))
+talento <- factor(df_proc$per_talent, levels = 1:5,
+                  labels = c("1", "2", "3", "4", "5"))
+sjPlot::tab_xtab(esfuerzo, talento,
+  show.obs = TRUE,
+  show.row.prc = TRUE,
+  show.summary = FALSE
+)
+```
+
+Descriptivos bivariados por factor
+
+Correlaciones entre las independientes
+    matriz de correlaciones
+
+
+```{r}
+#| label: tbl-matriz
+mi_matriz <- df_proc |>
+  select(per_effort, per_talent, estat_subj, estat_fam)  # Variables seleccionadas
+
+sjPlot::tab_corr(mi_matriz,
+  corr.method = "spearman",
+  na.deletion = "listwise",
+  triangle = "lower",
+  title = "Matriz de correlaciones de Spearman"
+)
+```
+
+```{r}
+#| label: fig-matriz
+#| fig-cap: "Matriz de correlaciones de Spearman"
+corrplot::corrplot(cor(mi_matriz, method = "spearman",
+                       use = "complete.obs"),
+  method = "color",
+  addCoef.col = "black",
+  tl.col = "black",
+  type = "lower",
+  diag = FALSE
+)
+```
 
 
 
