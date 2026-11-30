@@ -97,6 +97,7 @@ Las variables dependientes son la percepción de que en Chile se recompensa el e
 #| label: tbl-dependientes
 #| tbl-cap: "Estadísticos descriptivos de las variables dependientes"
 #| html-table-processing: none
+#| include: false
 df_proc %>%
   dplyr::select("Percepción de recompensa al esfuerzo" = per_effort,
                 "Percepción de recompensa al talento"  = per_talent) %>%
@@ -119,6 +120,7 @@ El nivel educacional se mide con el mayor nivel alcanzado, en 10 categorías. Se
 #| label: tbl-independientes
 #| tbl-cap: "Estadísticos descriptivos de las variables independientes"
 #| html-table-processing: none
+#| include: false
 df_proc %>%
   dplyr::select("Ingreso del hogar"          = ingresos_f,
                 "Estatus social subjetivo"   = estat_subj,
@@ -137,6 +139,7 @@ La variable de sexo es dicotómica donde (1) es hombre y (2) es mujer, se recodi
 #| label: tbl-control
 #| tbl-cap: "Estadísticos descriptivos de las variables de control"
 #| html-table-processing: none
+#| include: false
 df_proc %>%
   dplyr::select("Sexo"                  = sexo_f,
                 "Edad"                  = edad_f,
