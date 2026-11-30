@@ -43,27 +43,26 @@ tabla_t <- data.frame(
 knitr::kable(tabla_t, row.names = FALSE)
 ```
 
-Dado que ambas variables son ordinales, se utilizó la correlación de Spearman para medir la asociación entre la percepción de que se recompensa el esfuerzo y la percepción de que se recompensa el talento (@tbl-cor-esf-tal). Se observa una asociación positiva, de magnitud moderada y estadísticamente significativa entre ambas variables (r~s~ = 0,46; p < 0,001; N = 2.079). Por tanto, dado que p < 0,001, existe evidencia estadística suficiente para rechazar la hipótesis nula. Es decir, quienes perciben en mayor medida que se recompensa el esfuerzo tienden también a percibir que se recompensa el talento. La correlación de Kendall tau-b es menor (τ~b~ = 0,40), lo que es esperable, ya que sus valores tienden a ser más pequeños que los de Spearman.
+Dado que ambas variables son ordinales, se utilizó la correlación de Spearman para medir la asociación entre la percepción de que se recompensa el esfuerzo y la percepción de que se recompensa el talento (@tbl-matriz). Se observa una asociación positiva, de magnitud moderada y estadísticamente significativa entre ambas variables (r~s~ = 0,46; p < 0,001; N = 2.079). Por tanto, dado que p < 0,001, existe evidencia estadística suficiente para rechazar la hipótesis nula. Es decir, quienes perciben en mayor medida que se recompensa el esfuerzo tienden también a percibir que se recompensa el talento. Como complemento, la correlación de Kendall tau-b es menor (τ~b~ = 0,40; p < 0,001), lo que es esperable, ya que sus valores tienden a ser más pequeños que los de Spearman.
 
 ```{r}
-#| label: tbl-cor-esf-tal
+#| label: tbl-matriz
+#| tbl-cap: "Matriz de correlaciones de Spearman"
+#| html-table-processing: none
 #| echo: false
-#| tbl-cap: "Correlación entre la percepción de recompensa al esfuerzo y al talento"
-# Seleccionamos las dos variables
-x <- df_proc$per_effort
-y <- df_proc$per_talent
-# Calculamos Spearman como análisis principal
-spearman <- cor.test(x, y, method = "spearman", exact = FALSE)
-# Calculamos Kendall tau-b como comparación complementaria
-kendall <- cor.test(x, y, method = "kendall", exact = FALSE)
-# Organizamos los resultados en una tabla
-resultados <- data.frame(
-  Coeficiente = c("Spearman", "Kendall tau-b"),
-  Resultado = round(c(spearman$estimate, kendall$estimate), 3),
-  p = format.pval(c(spearman$p.value, kendall$p.value), digits = 3, eps = 0.001),
-  N = nrow(df_proc)
+mi_matriz <- df_proc |>
+  select("Esfuerzo"          = per_effort,
+         "Talento"           = per_talent,
+         "Ingreso (tramos)"  = ingresos,
+         "Estatus propio"    = estat_subj,
+         "Estatus de origen" = estat_fam,
+         "Nivel educacional" = educ)
+
+sjPlot::tab_corr(mi_matriz,
+  corr.method = "spearman",
+  na.deletion = "listwise",
+  triangle = "lower"
 )
-knitr::kable(resultados, row.names = FALSE)
 ```
 
 La @tbl-cruce-esf-tal presenta la distribución conjunta de ambas percepciones. El 44,4% de las personas da la misma respuesta en ambos ítems, el 33,2% percibe más recompensa al esfuerzo que al talento y el 22,4%, más recompensa al talento que al esfuerzo. Además, el 25,5% está de acuerdo o totalmente de acuerdo con ambas afirmaciones, y el 21,5% está en desacuerdo o totalmente en desacuerdo con ambas.
@@ -89,26 +88,6 @@ sjPlot::tab_xtab(esfuerzo, talento,
 La @tbl-matriz presenta las correlaciones de Spearman entre ambas percepciones y los factores asociados. Ambas percepciones se asocian de forma positiva, pequeña y estadísticamente significativa con el ingreso del hogar (r~s~ = 0,11 con el esfuerzo y 0,12 con el talento; p < 0,001) y con el estatus subjetivo propio (r~s~ = 0,12 y 0,13; p < 0,001). Con el estatus de origen, la asociación es positiva, muy pequeña y estadísticamente significativa (r~s~ = 0,08 con ambas; p < 0,001). Con el nivel educacional, en cambio, la asociación es muy pequeña y no es estadísticamente significativa (r~s~ = 0,04 con ambas; p > 0,05).
 
 Entre los factores asociados, el estatus propio y el de origen tienen una asociación positiva y grande (r~s~ = 0,60). El ingreso se asocia de forma moderada con el estatus propio (r~s~ = 0,48) y con el nivel educacional (r~s~ = 0,47), y el estatus propio, de forma moderada con el nivel educacional (r~s~ = 0,34). Todas estas asociaciones son estadísticamente significativas (p < 0,001). La alta asociación entre el estatus propio y el de origen es consistente con la revisión de colinealidad descrita en Métodos.
-
-```{r}
-#| label: tbl-matriz
-#| tbl-cap: "Matriz de correlaciones de Spearman"
-#| html-table-processing: none
-#| echo: false
-mi_matriz <- df_proc |>
-  select("Esfuerzo"          = per_effort,
-         "Talento"           = per_talent,
-         "Ingreso (tramos)"  = ingresos,
-         "Estatus propio"    = estat_subj,
-         "Estatus de origen" = estat_fam,
-         "Nivel educacional" = educ)
-
-sjPlot::tab_corr(mi_matriz,
-  corr.method = "spearman",
-  na.deletion = "listwise",
-  triangle = "lower"
-)
-```
 
 ## Modelos
 
