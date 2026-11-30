@@ -20,7 +20,21 @@ df_proc <- readRDS(here::here("input", "data-proc", "base_proc_ola1.rds"))
 
 ## Análisis descriptivo preliminar
 
-La @tbl-prueba-t presenta la prueba t para muestras pareadas entre ambas percepciones. Con un nivel de significación de 0,05, se rechaza la hipótesis nula de que no hay diferencia entre ambas percepciones (t = 5,78, gl = 2.078, p < 0,001). En la muestra, la percepción de que se recompensa el esfuerzo es en promedio 0,17 puntos más alta que la percepción de que se recompensa el talento (IC 95%: 0,11 a 0,23). Por tanto, existe evidencia estadística de que ambas percepciones difieren entre sí.
+En 
+::: {.list-table}
+
+- - header 1
+  - header 2
+
+- - row 1 col 1
+  - row 1 col 2
+
+- - row 2 col 1
+  - row 2 col 2
+
+:::
+
+ @tbl-prueba-t presenta la prueba t para muestras pareadas entre ambas percepciones. Con un nivel de significación de 0,05, se rechaza la hipótesis nula de que no hay diferencia entre ambas percepciones (t = 5,78, gl = 2.078, p < 0,001). En la muestra, la percepción de que se recompensa el esfuerzo es en promedio 0,17 puntos más alta que la percepción de que se recompensa el talento (IC 95%: 0,11 a 0,23). Por tanto, existe evidencia estadística de que ambas percepciones difieren entre sí.
 
 ```{r}
 #| label: tbl-prueba-t
