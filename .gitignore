@@ -6,6 +6,8 @@ _site/
 docs/
 input/data-orig/
 input/data-proc/*.rds
+!input/data-proc/base_proc_ola1.rds
+!input/data-proc/tabla_desc.rds
 *.sav
 *.Rmd
 *.utf8.md
