@@ -33,11 +33,35 @@ library(summarytools)
 df_proc <- readRDS(here::here("input", "data-proc", "base_proc_ola1.rds"))
 st_options(lang = "es", footnote = NA, dfSummary.silent = TRUE)
 
+# mini gráfico propio (los de summarytools pierden algunos bordes)
+mini_grafico <- function(x) {
+  archivo <- tempfile(fileext = ".png")
+  if (is.factor(x) || length(unique(x)) <= 10) {
+    n <- if (is.factor(x)) as.numeric(table(x)) else as.numeric(table(factor(x, levels = sort(unique(x)))))
+    alto <- 21 * length(n)
+    png(archivo, width = 2 * 110, height = 2 * alto, res = 144)
+    par(mar = c(0, 0, 0, 0))
+    barplot(rev(n), horiz = TRUE, space = 0.25, axes = FALSE, xaxs = "i", yaxs = "i",
+            xlim = c(-max(n) * 0.02, max(n) * 1.04), col = "#f0f0f0", border = "#7a7a7a")
+  } else {
+    alto <- 80
+    png(archivo, width = 2 * 110, height = 2 * alto, res = 144)
+    par(mar = c(0.1, 0.1, 0.1, 0.1))
+    n <- as.numeric(table(factor(x, levels = sort(unique(x)))))
+    barplot(n, space = 0, axes = FALSE, col = "#f0f0f0", border = "#7a7a7a")
+  }
+  dev.off()
+  sprintf('<img src="%s" width="110" height="%d" style="border:none;max-width:none">',
+          knitr::image_uri(archivo), alto)
+}
+
 # tabla tipo dfSummary sin la columna de perdidos
 tabla_var <- function(datos) {
   if (knitr::is_html_output()) {
-    print(dfSummary(datos, na.col = FALSE, decimal.mark = ",", max.string.width = 30),
-          method = "render", headings = FALSE, footnote = NA)
+    tabla <- dfSummary(datos, na.col = FALSE, decimal.mark = ",", max.string.width = 30)
+    col <- grep("^Gr", names(tabla))[1]            # columna "Gráfico"
+    tabla[[col]] <- sapply(datos, mini_grafico)
+    print(tabla, method = "render", headings = FALSE, footnote = NA)
   } else {
     t_pdf <- dfSummary(datos, na.col = FALSE, graph.col = FALSE, decimal.mark = ",",
                        style = "grid", plain.ascii = FALSE)

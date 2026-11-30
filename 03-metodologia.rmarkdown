@@ -1,0 +1,137 @@
+---
+title: "Metodología"
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(knitr)
+library(here)
+library(dplyr)
+library(ggplot2)
+library(summarytools)
+
+knitr::opts_chunk$set(fig.align = "center")
+
+df_proc <- readRDS(here("input", "data-proc", "base_proc_ola1.rds"))
+
+st_options(lang = "es", footnote = NA, dfSummary.silent = TRUE)
+
+# decimales y comas
+num <- function(x, d = 2) formatC(x, format = "f", digits = d, decimal.mark = ",")
+```
+
+```{r}
+#| label: setup-tablas
+#| include: false
+library(dplyr)
+library(summarytools)
+df_proc <- readRDS(here::here("input", "data-proc", "base_proc_ola1.rds"))
+st_options(lang = "es", footnote = NA, dfSummary.silent = TRUE)
+
+# tabla tipo dfSummary sin la columna de perdidos
+tabla_var <- function(datos) {
+  if (knitr::is_html_output()) {
+    print(dfSummary(datos, na.col = FALSE, decimal.mark = ",", max.string.width = 30),
+          method = "render", headings = FALSE, footnote = NA)
+  } else {
+    t_pdf <- dfSummary(datos, na.col = FALSE, graph.col = FALSE, decimal.mark = ",",
+                       style = "grid", plain.ascii = FALSE)
+    knitr::asis_output(paste(capture.output(print(t_pdf, headings = FALSE, footnote = NA)),
+                             collapse = "\n"))
+  }
+}
+```
+
+```{=html}
+<style>
+.st-table td:nth-child(2) { white-space: pre-line; max-width: 11em; }
+.st-table > tbody > tr > td, .st-table table, .st-table table tr, .st-table table td {
+  background: transparent !important; box-shadow: none !important; }
+.st-table img { max-width: none !important; }
+</style>
+```
+## Datos
+
+Para el estudio, se utilizarán los datos de la encuesta "Economía Moral de la Meritocracia y Preferencias Redistributivas" del proyecto Fondecyt 1160921, llevada a cabo en abril 2016 - marzo 2020. Los análisis se basan en datos de la primera ola, recopilados entre el 25 de noviembre de 2019 y el 8 de enero de 2020. La muestra no es probabilística. Se construyó con cuotas de sexo, edad y nivel educacional, basadas en la encuesta CEP de 2019 [@castillo_et_al_multidimensional_merit_beliefs_2023, p. 461]. Esta encuesta tiene una muestra de N = 2.236, incluyendo residentes de 54 comunas de Chile. La base no incluye ponderadores. Y, contempla un cuestionario de 37 preguntas aplicado de manera online mediante Qualtrics. Los encuestados responden preguntas sobre temas como tolerancia a la desigualdad, importancia para surgir en la vida, igualitarismo, percepciones y preferencias en meritocracia, entre otros.
+
+La encuesta tiene dos puntos fuertes en relación con la investigación de meritocracia. Incluye percepciones y preferencias meritocráticas y junto a este, factores no meritocráticos, lo que permite dimensionar el concepto más allá de las creencias y también separa el concepto en sus dos dimensiones, el talento y esfuerzo. Se utiliza la primera ola, ya que es la única que incluye ingresos del hogar, y se responde a preguntas de meritocracia.
+
+Al ser aplicado de manera online no probabilístico, excluye a personas que no usan internet, y subrepresenta a las personas de menor nivel educacional. Por esto, los resultados no se generalizan a la población y se interpretan como asociaciones dentro de la muestra.
+## Variables
+### Percepciones de esfuerzo y talento
+
+Las variables dependientes son la percepción de que en Chile se recompensa el esfuerzo donde se pregunta: "Quienes más se esfuerzan logran obtener mayores recompensas que quienes se esfuerzan menos" y la percepción de que se recompensa el talento "Quienes poseen más talento logran obtener mayores recompensas que quienes poseen menos talento". Ambas se miden de en un ítem tipo Likert de 1 (totalmente en desacuerdo) a 5 (totalmente de acuerdo) y provienen del instrumento de @castillo_et_al_multidimensional_merit_beliefs_2023 [pp. 461-462]. Como cada percepción se mide con un solo ítem, no es posible estimar su confiabilidad. La batería se aplicó en tres versiones con distinto orden de los ítems, asignadas al azar [@castillo_et_al_multidimensional_merit_beliefs_2023, p. 462], que se reúnen en una sola variable para cada percepción. Se puede ver los descriptivos de ambas variables en la @tbl-distribucion.
+
+`La @tbl-descriptivos presenta los estadísticos descriptivos de todas las variables del estudio.
+
+```{r}
+#| label: tbl-dependientes
+#| tbl-cap: "Estadísticos descriptivos de las variables dependientes"
+#| html-table-processing: none
+df_proc %>%
+  dplyr::select("Percepción de recompensa al esfuerzo" = per_effort,
+                "Percepción de recompensa al talento"  = per_talent) %>%
+  tabla_var()
+```
+
+*Nota*: N = 2.079. Ninguna variable tiene datos perdidos.
+
+### Variables independientes
+
+El nivel socioeconómico se mide con el ingreso líquido mensual del hogar, en 14 tramos. Se recodificará siguiendo la estrategia de estimar diferencias entre grupos de ingreso en lugar de un coeficiente único [@mac_baroz_merit_des_2024, p. 13], porque no se puede construir quintiles de ingreso per cápita al no preguntar por el número de integrantes del hogar. Los tramos se agrupan en cuatro categorías: ingresos bajos (hasta \$448.000, referencia), medio-bajos (\$448.001 a \$1.000.000), medio-altos (\$1.000.001 a \$2.000.000) y altos (más de \$2.000.000). Esta última se aproxima al 10% de mayores ingresos que distinguen @iturra-sanhueza_social_2026. Esto permite capturar a la clase profesional-directiva y medias-altas, pero no estrictamente a la gran élite económica [@atria_et_al_elites_meritocracia_2020]
+
+El estatus social subjetivo que se mide como una escala de autoubicación de 11 puntos donde se pregunta: "En Chile, hay grupos que tienden a ubicarse en los niveles más altos y grupos que tienden a ubicarse en los niveles más bajos de la sociedad. Usando la escala presentada, donde 0 es el nivel más bajo y 10 el nivel más alto, ¿dónde se ubicaría usted en la sociedad chilena?". En la cual valores más altos significan mayor estatus social percibido. Para poner a prueba la hipótesis de moderación se **algo hay que hacer y no sé que es** **que es la interaccion multiplicativa**
+
+La movilidad social subjetiva se construye con la variable de estatus subjetivo propio y el de la familia de origen, el ítem menciona: '"Y pensando en la familia en la que usted creció, ¿dónde se ubicarían ellos en esta escala?", de 0 a 10'. Siguiendo a @mijs_belief_2022 \[p. 134\] y @kwon_access_2026 [p. 1008], ambas escalas se agruparán en bajo (0 a 3), medio (4 a 6) y alto (7 a 10) y se cruzan. Quienes quedan en un nivel superior al de su familia se clasifican como ascendentes, quienes quedan en uno inferior como descendentes y quienes se mantienen como inmóviles.
+
+El nivel educacional se mide con el mayor nivel alcanzado, en 10 categorías. Se recodifica según el último nivel completado, con base en la Clasificación Internacional Normalizada de la Educación [@statistics_clasificacion_2013], como en @iturra-sanhueza_social_2026. Las categorías son 3 tramos de secundaria alta o menos (hasta media completa, además de la educación técnica o universitaria incompleta) de referencia, terciaria de ciclo corto (técnica completa) y terciaria o más (universitaria completa o postgrado). Los niveles inferiores a la secundaria alta se agrupan con ella por poca cantidad de casos (8,8% en total). Se trata como variable categórica, porque la distancia entre niveles no es necesariamente la misma.
+
+```{r}
+#| label: tbl-independientes
+#| tbl-cap: "Estadísticos descriptivos de las variables independientes"
+#| html-table-processing: none
+df_proc %>%
+  dplyr::select("Ingreso del hogar"          = ingresos_f,
+                "Estatus social subjetivo"   = estat_subj,
+                "Movilidad social subjetiva" = movilidad,
+                "Nivel educacional"          = educ_f) %>%
+  tabla_var()
+```
+
+*Nota*: N = 2.079. Ninguna variable tiene datos perdidos.
+
+### Variables de control
+
+La variable de sexo es dicotómica donde (1) es hombre y (2) es mujer, se recodifica a variable dummy, donde (0) es hombre, la cual se utilizará como categoría de referencia y (1) es mujer. La edad es una variable categórica dividida en cinco tramos (18-24, 25-34, 35-44, 45-54 y 55 o más), y se utilizará el primer tramo como categoría de referencia. Además, se incluye la versión de la batería de meritocracia, que se presentó en tres órdenes distintos asignados al azar [@castillo_et_al_multidimensional_merit_beliefs_2023, p. 462].
+
+```{r}
+#| label: tbl-control
+#| tbl-cap: "Estadísticos descriptivos de las variables de control"
+#| html-table-processing: none
+df_proc %>%
+  dplyr::select("Sexo"                  = sexo_f,
+                "Edad"                  = edad_f,
+                "Versión de la batería" = version_f) %>%
+  tabla_var()
+```
+
+*Nota*: N = 2.079. Ninguna variable tiene datos perdidos.
+
+## Métodos
+
+La estrategia analítica inicia con estadísticos descriptivos y una correlación de Pearson entre las percepciones de esfuerzo y talento. Los casos perdidos (0,4% de quienes finalizaron la encuesta y quienes no responden a los ítems de percepciones de talento y esfuerzo) se trataron mediante eliminación por lista (*listwise deletion*), resultando en una muestra analítica de $N = 2.079$ observaciones.
+
+Para contrastar las hipótesis, estimará una regresión lineal multivariante en la que ambas percepciones. A diferencia de regresiones separadas, el método permite que ambas ecuaciones, una para percepción de esfuerzo y otra para el talento, se estimen de manera conjunta y simultánea, manteniendo en ambos casos las variables independientes. En este caso ambas variables se tratan como continuas en modelos lineales, dado que los métodos paramétricos han demostrado ser robustos frente al uso de escalas tipo Likert (incluso de 5 puntos o menos) y permiten aprovechar modelos analíticos más versátiles sin perder poder estadístico ni sesgar las conclusiones [@norman_likert_2010]. Para estimar la robustez del modelo, y que los resultados no estén sesgados por el supuesto de equidistancia entre categorías de respuesta, se incluye la estimación de modelos de regresión ordinal para evaluar la sensibilidad y confirmar las direcciones y significancias.
+
+Las hipótesis se contrastan con pruebas de Wald, que evalúan si el coeficiente de cada factor es igual en la ecuación del esfuerzo y en la del talento ($H_0: \beta_{esfuerzo} = \beta_{talento}$). Esta prueba equivale a una regresión de la diferencia entre ambas percepciones (esfuerzo menos talento), en que un coeficiente positivo indica una asociación mayor con el esfuerzo y uno negativo, con el talento, siendo la prueba empírica directa del aporte central de este estudio.
+
+Dado que movilidad y estatus subjetivo están relacionados, la colinealidad entre ambos se evaluará con e**l factor de inflación de la varianza (VIF)**. Por ello, $H_3$ se contrastará en dos especificaciones. Primero, sin estatus propio, reflejando el ascenso general, y después con estatus propio, aislando la diferencia de origen, considerándose respaldada si la ventaja del esfuerzo aparece en ambas.
+
+Los análisis se realizan en R y se usará la librería *lavaan* para las regresiones lineales multivariantes y ordinales, junto con la robustez del modelo.
+
+• El análisis descriptivo previo, incluyendo la correlación entre las percepciones de esfuerzo y de talento.
