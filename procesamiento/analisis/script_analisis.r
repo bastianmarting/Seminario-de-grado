@@ -17,7 +17,7 @@ pacman::p_load(tidyverse,
 
 
 
-muestra_final <- readRDS("data-proc/base_proc_ola1.rds")
+muestra_final <- readRDS("input/data-proc/base_proc_ola1.rds")
 set.seed(777)
 
 #6.a Análisis univariados-------------------------------------------------------

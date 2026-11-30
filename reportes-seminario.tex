@@ -66,46 +66,6 @@
 \fi
 \makeatother
 
-\usepackage{color}
-\usepackage{fancyvrb}
-\newcommand{\VerbBar}{|}
-\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
-\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
-% Add ',fontsize=\small' for more characters per line
-\usepackage{framed}
-\definecolor{shadecolor}{RGB}{241,243,245}
-\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
-\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
-\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
-\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
-\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
-\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
-\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
-\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
-\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
-\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
-\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
-\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
-\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
-\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
-\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
 
 \usepackage{longtable,booktabs,array}
 \newcounter{none} % for unnumbered tables
@@ -362,6 +322,7 @@
 \renewcommand*{\appendixname}{Anexo}
 \renewcommand*{\appendixtocname}{Anexos}
 \renewcommand*{\appendixpagename}{Anexos}
+\usepackage{multirow}
 \makeatletter
 \@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
 \makeatother
@@ -384,14 +345,14 @@
   \newcommand\listtablename{Listado de Tablas}
 \fi
 \ifdefined\figurename
-  \renewcommand*\figurename{Lista de figuras}
+  \renewcommand*\figurename{Figura}
 \else
-  \newcommand\figurename{Lista de figuras}
+  \newcommand\figurename{Figura}
 \fi
 \ifdefined\tablename
-  \renewcommand*\tablename{Lista de tablas}
+  \renewcommand*\tablename{Tabla}
 \else
-  \newcommand\tablename{Lista de tablas}
+  \newcommand\tablename{Tabla}
 \fi
 }
 \@ifpackageloaded{float}{}{\usepackage{float}}
@@ -1581,8 +1542,12 @@ preguntas de meritocracia.
 Al ser aplicado de manera online no probabilístico, excluye a personas
 que no usan internet, y subrepresenta a las personas de menor nivel
 educacional. Por esto, los resultados no se generalizan a la población y
-se interpretan como asociaciones dentro de la muestra. \#\# Variables
-\#\#\# Percepciones de esfuerzo y talento
+se interpretan como asociaciones dentro de la muestra.
+
+\section{Variables}\label{variables}
+
+\subsection{Percepciones de esfuerzo y
+talento}\label{percepciones-de-esfuerzo-y-talento}
 
 Las variables dependientes son la percepción de que en Chile se
 recompensa el esfuerzo donde se pregunta: ``Quienes más se esfuerzan
@@ -1594,24 +1559,12 @@ a 5 (totalmente de acuerdo) y provienen del instrumento de Castillo
 et~al.
 (\citeproc{ref-castillo_et_al_multidimensional_merit_beliefs_2023}{2023,
 pp. 461-462}). Como cada percepción se mide con un solo ítem, no es
-posible estimar su confiabilidad. La batería se aplicó en tres versiones
-con distinto orden de los ítems, asignadas al azar
+posible estimar su confiabilidad. Como se puede ver en la
+Tabla~\ref{tbl-control}, la batería se aplicó en tres versiones con
+distinto orden de los ítems, asignadas al azar
 (\citeproc{ref-castillo_et_al_multidimensional_merit_beliefs_2023}{Castillo
 et~al., 2023, p. 462}), que se reúnen en una sola variable para cada
-percepción. Se puede ver los descriptivos de ambas variables en la
-\textbf{?@tbl-distribucion}.
-
-`La \textbf{?@tbl-descriptivos} presenta los estadísticos descriptivos
-de todas las variables del estudio.
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\NormalTok{df\_proc }\SpecialCharTok{\%\textgreater{}\%}
-\NormalTok{  dplyr}\SpecialCharTok{::}\FunctionTok{select}\NormalTok{(}\StringTok{"Percepción de recompensa al esfuerzo"} \OtherTok{=}\NormalTok{ per\_effort,}
-                \StringTok{"Percepción de recompensa al talento"}  \OtherTok{=}\NormalTok{ per\_talent) }\SpecialCharTok{\%\textgreater{}\%}
-  \FunctionTok{tabla\_var}\NormalTok{()}
-\end{Highlighting}
-\end{Shaded}
+percepción. Se puede ver las frecuencias Tabla~\ref{tbl-dependientes}.
 
 {
 
@@ -1696,11 +1649,12 @@ diferencias entre grupos de ingreso en lugar de un coeficiente único
 preguntar por el número de integrantes del hogar. Los tramos se agrupan
 en cuatro categorías: ingresos bajos (hasta \$448.000, referencia),
 medio-bajos (\$448.001 a \$1.000.000), medio-altos (\$1.000.001 a
-\$2.000.000) y altos (más de \$2.000.000). Esta última se aproxima al
-10\% de mayores ingresos que distinguen Iturra-Sanhueza et~al.
-(\citeproc{ref-iturra-sanhueza_social_2026}{2026}). Esto permite
-capturar a la clase profesional-directiva y medias-altas, pero no
-estrictamente a la gran élite económica
+\$2.000.000) y altos (más de \$2.000.000). Como se puede ver en la
+Tabla~\ref{tbl-independientes}, esta última se aproxima al 10\% de
+mayores ingresos que distinguen Iturra-Sanhueza et~al.
+(\citeproc{ref-iturra-sanhueza_social_2026}{2026}), presentando 230
+casos (11,1\%). Esto permite capturar a la clase profesional-directiva y
+medias-altas, pero no estrictamente a la gran élite económica
 (\citeproc{ref-atria_et_al_elites_meritocracia_2020}{Atria et~al.,
 2020})
 
@@ -1738,17 +1692,6 @@ completa o postgrado). Los niveles inferiores a la secundaria alta se
 agrupan con ella por poca cantidad de casos (8,8\% en total). Se trata
 como variable categórica, porque la distancia entre niveles no es
 necesariamente la misma.
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\NormalTok{df\_proc }\SpecialCharTok{\%\textgreater{}\%}
-\NormalTok{  dplyr}\SpecialCharTok{::}\FunctionTok{select}\NormalTok{(}\StringTok{"Ingreso del hogar"}          \OtherTok{=}\NormalTok{ ingresos\_f,}
-                \StringTok{"Estatus social subjetivo"}   \OtherTok{=}\NormalTok{ estat\_subj,}
-                \StringTok{"Movilidad social subjetiva"} \OtherTok{=}\NormalTok{ movilidad,}
-                \StringTok{"Nivel educacional"}          \OtherTok{=}\NormalTok{ educ\_f) }\SpecialCharTok{\%\textgreater{}\%}
-  \FunctionTok{tabla\_var}\NormalTok{()}
-\end{Highlighting}
-\end{Shaded}
 
 {
 
@@ -1858,16 +1801,6 @@ Además, se incluye la versión de la batería de meritocracia, que se
 presentó en tres órdenes distintos asignados al azar
 (\citeproc{ref-castillo_et_al_multidimensional_merit_beliefs_2023}{Castillo
 et~al., 2023, p. 462}).
-
-\begin{Shaded}
-\begin{Highlighting}[]
-\NormalTok{df\_proc }\SpecialCharTok{\%\textgreater{}\%}
-\NormalTok{  dplyr}\SpecialCharTok{::}\FunctionTok{select}\NormalTok{(}\StringTok{"Sexo"}                  \OtherTok{=}\NormalTok{ sexo\_f,}
-                \StringTok{"Edad"}                  \OtherTok{=}\NormalTok{ edad\_f,}
-                \StringTok{"Versión de la batería"} \OtherTok{=}\NormalTok{ version\_f) }\SpecialCharTok{\%\textgreater{}\%}
-  \FunctionTok{tabla\_var}\NormalTok{()}
-\end{Highlighting}
-\end{Shaded}
 
 {
 
@@ -2004,15 +1937,231 @@ percepciones de esfuerzo y de talento.
 
 \chapter{Resultados}\label{resultados}
 
-\section{Analisis descriptivo}\label{analisis-descriptivo}
+\section{Análisis descriptivo
+preliminar}\label{anuxe1lisis-descriptivo-preliminar}
 
-Resumen de las estadisticas descriptivas clave y visualizaciones de
-apoyo.
+Tabla~\ref{tbl-cor-esf-tal}
+
+{
+
+\begin{longtable}[]{@{}lrlr@{}}
+
+\caption{\label{tbl-cor-esf-tal}Correlación entre la percepción de
+recompensa al esfuerzo y al talento}
+
+\tabularnewline
+
+\toprule\noalign{}
+Coeficiente & Resultado & p & N \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Spearman & 0.460 & \textless0.001 & 2079 \\
+Kendall tau-b & 0.398 & \textless0.001 & 2079 \\
+
+\end{longtable}
+
+}
+
+Tabla~\ref{tbl-cruce-esf-tal}
+
+{
+
+\begin{longtable}[]{@{}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}
+  >{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1429}}@{}}
+
+\caption{\label{tbl-cruce-esf-tal}Percepción de recompensa al esfuerzo
+según percepción de recompensa al talento}
+
+\tabularnewline
+
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\multirow{2}{=}{\centering\arraybackslash esfuerzo} &
+\multicolumn{5}{>{\centering\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.7143} + 8\tabcolsep}}{%
+talento} & \multirow{2}{=}{\centering\arraybackslash Total} \\
+& 1 & 2 & 3 & 4 & 5 \\
+\begin{minipage}[t]{\linewidth}\raggedright
+1 · Totalmente en\\
+desacuerdo\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{124}\\
+{40.3~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{73}\\
+{23.7~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{56}\\
+{18.2~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{35}\\
+{11.4~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{20}\\
+{6.5~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{308}\\
+{100~\%}\strut
+\end{minipage} \\
+2 · En desacuerdo & \begin{minipage}[t]{\linewidth}\centering
+{28}\\
+{6.7~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{221}\\
+{53.3~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{90}\\
+{21.7~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{63}\\
+{15.2~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{13}\\
+{3.1~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{415}\\
+{100~\%}\strut
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+3 · Ni de acuerdo ni\\
+en desacuerdo\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{24}\\
+{6.3~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{67}\\
+{17.5~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{207}\\
+{54~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{75}\\
+{19.6~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{10}\\
+{2.6~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{383}\\
+{100~\%}\strut
+\end{minipage} \\
+4 · De acuerdo & \begin{minipage}[t]{\linewidth}\centering
+{22}\\
+{4.3~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{76}\\
+{15~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{167}\\
+{32.9~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{211}\\
+{41.6~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{31}\\
+{6.1~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{507}\\
+{100~\%}\strut
+\end{minipage} \\
+\begin{minipage}[t]{\linewidth}\raggedright
+5 · Totalmente de\\
+acuerdo\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{18}\\
+{3.9~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{53}\\
+{11.4~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{107}\\
+{23~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{128}\\
+{27.5~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{160}\\
+{34.3~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{466}\\
+{100~\%}\strut
+\end{minipage} \\
+Total & \begin{minipage}[t]{\linewidth}\centering
+{216}\\
+{10.4~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{490}\\
+{23.6~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{627}\\
+{30.2~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{512}\\
+{24.6~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{234}\\
+{11.3~\%}\strut
+\end{minipage} & \begin{minipage}[t]{\linewidth}\centering
+{2079}\\
+{100~\%}\strut
+\end{minipage} \\
+
+\end{longtable}
+
+}
+
+Tabla~\ref{tbl-matriz}
+
+{
+
+\begin{longtable}[]{@{}lllll@{}}
+
+\caption{\label{tbl-matriz}Matriz de correlaciones Spearman}
+
+\tabularnewline
+
+\toprule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+~ & per\_effort & per\_talent & estat\_subj & estat\_fam \\
+per\_effort & ~ & ~ & ~ & ~ \\
+per\_talent & 0.460{***} & ~ & ~ & ~ \\
+estat\_subj & 0.123{***} & 0.132{***} & ~ & ~ \\
+estat\_fam & 0.078{***} & 0.080{***} & 0.595{***} & ~ \\
+\multicolumn{5}{@{}r@{}}{%
+Computed correlation used spearman-method with listwise-deletion.} \\
+
+\end{longtable}
+
+}
+
+Figura~\ref{fig-matriz}
+
+\begin{figure}
+
+\caption{\label{fig-matriz}Matriz de correlaciones de Spearman}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{04-resultados_files/figure-pdf/fig-matriz-1.pdf}}
+
+}
+
+\end{figure}%
 
 \section{Modelos}\label{modelos}
 
 Presentacion de los resultados de los modelos propuestos, con
-interpretacion y conclusiones.
+interpretacion y conclusiones. En desarrollo próximo semestre \ldots{}
 
 \bookmarksetup{startatroot}
 
