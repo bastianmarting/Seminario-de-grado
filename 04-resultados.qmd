@@ -69,99 +69,51 @@ tabla_likert <- function(datos, var, grupo) {
 }
 ```
 
-## Análisis univariado preliminar
-En el total de la muestra, el 46,8% está de acuerdo con que quienes más se esfuerzan logran mayores recompensas, el 34,8% está en desacuerdo y el 18,4% no está ni de acuerdo ni en desacuerdo. En el caso del talento, el 35,9% está de acuerdo, el 34,0% en desacuerdo y el 30,2% no está ni de acuerdo ni en desacuerdo. Es decir, la percepción de que se recompensa el esfuerzo concentra más respuestas de acuerdo, mientras que la del talento concentra más respuestas en la categoría intermedia. La @fig-nse, la @fig-estatus, la @fig-movilidad y la @fig-educacion presentan estas distribuciones según cada factor asociado. 
+### Distribución de las percepciones
 
-::: {.panel-tabset}
-#### Gráfico
+En el total de la muestra, el 46,8% está de acuerdo con que quienes más se esfuerzan logran mayores recompensas, el 34,8% está en desacuerdo y el 18,4% no está ni de acuerdo ni en desacuerdo. En el caso del talento, el 35,9% está de acuerdo, el 34,0% en desacuerdo y el 30,2% no está ni de acuerdo ni en desacuerdo. Es decir, la percepción de que se recompensa el esfuerzo concentra más respuestas de acuerdo, mientras que la del talento concentra más respuestas en la categoría intermedia. La @fig-nse, la @fig-estatus, la @fig-movilidad y la @fig-educacion presentan estas distribuciones según cada factor asociado.
+
 ```{r}
 #| label: fig-nse
 #| fig-cap: "Percepciones de recompensa al esfuerzo y al talento según ingreso del hogar"
+#| echo: false
 #| fig-width: 8
 #| fig-height: 6.5
 graf_factor(df_proc, "ingresos_f")
 ```
 
-#### Tabla
-**Esfuerzo**
-```{r}
-tabla_likert(df_proc, per_effort, "ingresos_f")
-```
-**Talento**
-```{r}
-tabla_likert(df_proc, per_talent, "ingresos_f")
-```
-:::
-
 Según el ingreso del hogar (@fig-nse), el acuerdo con ambas percepciones aumenta desde los ingresos bajos hacia los altos. En el esfuerzo, pasa de 40,1% en los ingresos bajos a 53,5% en los altos. En el talento, el aumento es mayor, de 27,8% a 46,1%. En los ingresos bajos, además, un tercio (33,8%) no está ni de acuerdo ni en desacuerdo con que se recompense el talento.
 
-::: {.panel-tabset}
-#### Gráfico
 ```{r}
 #| label: fig-estatus
 #| fig-cap: "Percepciones de recompensa al esfuerzo y al talento según estatus social subjetivo (bajo 0 a 3, medio 4 a 6, alto 7 a 10)"
+#| echo: false
 #| fig-width: 8
 #| fig-height: 5.5
 graf_factor(df_proc, "niv_subj")
 ```
 
-#### Tabla
-**Esfuerzo**
-```{r}
-tabla_likert(df_proc, per_effort, "niv_subj")
-```
-**Talento**
-```{r}
-tabla_likert(df_proc, per_talent, "niv_subj")
-```
-:::
-
 Según el estatus social subjetivo (@fig-estatus), el patrón es similar. Quienes se ubican en un nivel alto están más de acuerdo con que se recompensa el esfuerzo (55,1%) que quienes se ubican en un nivel bajo (40,4%), y lo mismo ocurre con el talento (48,0% frente a 29,8%). En el nivel bajo, cerca de cuatro de cada diez personas están en desacuerdo con ambas afirmaciones (40,8% en el esfuerzo y 41,4% en el talento).
 
-::: {.panel-tabset}
-#### Gráfico
 ```{r}
 #| label: fig-movilidad
 #| fig-cap: "Percepciones de recompensa al esfuerzo y al talento según movilidad social subjetiva"
+#| echo: false
 #| fig-width: 8
 #| fig-height: 5.5
 graf_factor(df_proc, "movilidad")
 ```
 
-#### Tabla
-**Esfuerzo**
-```{r}
-tabla_likert(df_proc, per_effort, "movilidad")
-```
-**Talento**
-```{r}
-tabla_likert(df_proc, per_talent, "movilidad")
-```
-:::
-
 Según la movilidad social subjetiva (@fig-movilidad), las diferencias son menores. Quienes perciben haber ascendido están de acuerdo con que se recompensa el esfuerzo en una proporción similar a quienes se mantienen en la misma posición (47,9% y 46,8%), y algo mayor en el caso del talento (38,6% y 35,4%). Quienes perciben haber descendido presentan más desacuerdo con ambas afirmaciones (40,2% en el esfuerzo y 42,3% en el talento).
 
-::: {.panel-tabset}
-
-#### Gráfico
 ```{r}
 #| label: fig-educacion
 #| fig-cap: "Percepciones de recompensa al esfuerzo y al talento según nivel educacional"
+#| echo: false
 #| fig-width: 8
 #| fig-height: 5.5
 graf_factor(df_proc, "educ_f")
 ```
-
-#### Tabla
-**Esfuerzo**
-```{r}
-tabla_likert(df_proc, per_effort, "educ_f")
-```
-**Talento**
-```{r}
-tabla_likert(df_proc, per_talent, "educ_f")
-```
-:::
 
 Según el nivel educacional (@fig-educacion), no se observa un patrón gradual. Quienes tienen educación terciaria de ciclo corto son quienes más están de acuerdo con ambas afirmaciones (57,0% en el esfuerzo y 42,6% en el talento), mientras que quienes tienen secundaria alta o menos y quienes tienen educación terciaria o más presentan proporciones similares (45,1% y 46,6% en el esfuerzo, y 34,4% y 37,1% en el talento).
 
