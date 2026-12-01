@@ -99,9 +99,7 @@ En Chile, entre las personas que se ubican en el mismo nivel, quienes provienen 
 
 En cambio, quienes descienden tienden a atribuir el éxito a factores estructurales [@mijs_belief_2022, pp. 133, 138], y como generalizan su experiencia [@traini_et_al_mov_social_percepciones_meritocracia_2025, p. 4], se espera que perciban menos que se recompensa tanto el esfuerzo como el talento, aunque la evidencia es menos consistente [@mijs_belief_2022, p. 137; @traini_et_al_mov_social_percepciones_meritocracia_2025, p. 12].
 
-> $H_{3a}$: Experimentar movilidad social subjetiva ascendente, en comparación con no experimentar movilidad, se asocia de forma más positiva con la percepción de que en Chile se recompensa el esfuerzo que con la percepción de que se recompensa el talento.
->
-> $H_{3b}$: Experimentar movilidad social subjetiva descendente, en comparación con no experimentar movilidad, se asocia negativamente con ambas percepciones.
+> $H_3$: Experimentar movilidad social subjetiva ascendente, en comparación con no experimentar movilidad, se asocia de forma más positiva con la percepción de que en Chile se recompensa el esfuerzo que con la percepción de que se recompensa el talento, mientras que experimentar movilidad descendente se asocia negativamente con ambas percepciones.
 
 ### Nivel educacional
 
