@@ -18,7 +18,7 @@ library(psych)
 
 df_proc <- readRDS(here::here("input", "data-proc", "base_proc_ola1.rds"))
 
-# Una figura por factor: esfuerzo y talento según grupo sacada de claude porque quedó muy buena la visualizacion en itep edulcorantes.
+# Una figura por factor: esfuerzo y talento según grupo
 graf_factor <- function(datos, grupo, titulo = NULL) {
   niveles <- c("Totalmente en desacuerdo", "En desacuerdo",
                "Ni de acuerdo ni en desacuerdo", "De acuerdo", "Totalmente de acuerdo")
@@ -69,7 +69,8 @@ tabla_likert <- function(datos, var, grupo) {
 }
 ```
 
-### Distribución de las percepciones
+## Resultados
+### Distribución de las percepciones preliminar
 En el total de la muestra, la percepción de que se recompensa el esfuerzo es más común que la de que se recompensa el talento. Casi la mitad está de acuerdo con que el esfuerzo se recompensa (46,8%), mientras que en el talento el acuerdo baja a un tercio y crece la respuesta neutra, que llega al 30,2%. A continuación se presentan las distribuciones según cada factor asociado.
 
 ```{r}
@@ -140,7 +141,7 @@ tabla_t <- data.frame(
 knitr::kable(tabla_t, row.names = FALSE)
 ```
 
-Como ambas variables son ordinales, la asociación entre ellas se mide con la correlación de Spearman (@tbl-matriz). La asociación es positiva, de magnitud moderada y estadísticamente significativa (r~s~ = 0,46, p < 0,001, N = 2.079). Es decir, quienes perciben en mayor medida que se recompensa el esfuerzo tienden también a percibir que se recompensa el talento. La correlación de Kendall tau-b es menor (τ~b~ = 0,40), lo que es esperable, ya que sus valores tienden a ser más pequeños que los de Spearman.
+Como ambas variables son ordinales, la asociación entre ellas se mide con la correlación de Spearman (@tbl-matriz). La asociación es positiva, de magnitud moderada y estadísticamente significativa (r~s~ = 0,46, p < 0,001, N = 2.079). Es decir, quienes perciben en mayor medida que se recompensa el esfuerzo tienden también a percibir que se recompensa el talento. 
 
 La @tbl-matriz también presenta las correlaciones entre ambas percepciones y los factores asociados. Ambas percepciones se asocian de forma positiva, pequeña y estadísticamente significativa con el ingreso del hogar (r~s~ = 0,11 con el esfuerzo y 0,12 con el talento, p < 0,001) y con el estatus subjetivo propio (r~s~ = 0,12 y 0,13, p < 0,001). Con el estatus de origen, la asociación es positiva, muy pequeña y estadísticamente significativa (r~s~ = 0,08 con ambas, p < 0,001). Con el nivel educacional, en cambio, la asociación es muy pequeña y no es estadísticamente significativa (r~s~ = 0,04 con ambas, p > 0,05).
 
