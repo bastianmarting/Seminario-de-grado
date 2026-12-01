@@ -50,6 +50,7 @@ jobs:
             any::broom
             any::rempsyc
             any::flextable
+            any::scales
 
       - name: Render
         run: quarto render
