@@ -18,7 +18,7 @@ library(psych)
 
 df_proc <- readRDS(here::here("input", "data-proc", "base_proc_ola1.rds"))
 
-# Una figura por factor: esfuerzo y talento según grupo
+# Una figura por factor: esfuerzo y talento según grupo sacada de claude porque quedó muy buena la visualizacion en itep edulcorantes.
 graf_factor <- function(datos, grupo, titulo = NULL) {
   niveles <- c("Totalmente en desacuerdo", "En desacuerdo",
                "Ni de acuerdo ni en desacuerdo", "De acuerdo", "Totalmente de acuerdo")
@@ -53,7 +53,7 @@ graf_factor <- function(datos, grupo, titulo = NULL) {
           plot.title = element_text(size = 11), plot.title.position = "plot")
 }
 
-# Tabla con n (% dentro de cada grupo) para una percepción
+# Tabla con n (% dentro de cada grupo) para una percepción no se usan pero se guardan para proximas entregas o visualizar de otra manera 
 tabla_likert <- function(datos, var, grupo) {
   niveles <- c("Totalmente en desacuerdo", "En desacuerdo",
                "Ni de acuerdo ni en desacuerdo", "De acuerdo", "Totalmente de acuerdo")

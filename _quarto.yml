@@ -61,6 +61,8 @@ format:
     toc-depth: 3
     toc-location: right
     number-sections: true
+    fig-cap-location: top
+    tbl-cap-location: top
     code-copy: true              # Boton copiar codigo
     code-tools: true             # Menu con toggles para mostrar/ocultar codigo
     df-print: paged              # Usa "kable" o "default" si prefieres otra salida
