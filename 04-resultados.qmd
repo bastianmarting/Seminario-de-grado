@@ -117,6 +117,7 @@ graf_factor(df_proc, "educ_f")
 La educación no sigue un orden claro (@fig-educacion). El mayor acuerdo aparece en quienes tienen educación terciaria de ciclo corto, donde más de la mitad considera que se recompensa el esfuerzo (57,0%). Quienes tienen secundaria o menos y quienes tienen educación terciaria o más responden de forma similar entre sí.
 
 ## Análisis bivariado preliminar
+
 La @tbl-prueba-t presenta la prueba t para muestras pareadas entre ambas percepciones. Con un nivel de significación de 0,05, se rechaza la hipótesis nula de que no hay diferencia entre ambas percepciones (t = 5,78, gl = 2.078, p < 0,001). En la muestra, la percepción de que se recompensa el esfuerzo es en promedio 0,17 puntos más alta que la percepción de que se recompensa el talento (IC 95%: 0,11 a 0,23). Por tanto, existe evidencia estadística de que ambas percepciones difieren entre sí.
 
 ```{r}
@@ -139,12 +140,16 @@ tabla_t <- data.frame(
 knitr::kable(tabla_t, row.names = FALSE)
 ```
 
-Dado que ambas variables son ordinales, se utilizó la correlación de Spearman para medir la asociación entre la percepción de que se recompensa el esfuerzo y la percepción de que se recompensa el talento (@tbl-matriz). Se observa una asociación positiva, de magnitud moderada y estadísticamente significativa entre ambas variables (r~s~ = 0,46; p < 0,001; N = 2.079). Por tanto, dado que p < 0,001, existe evidencia estadística suficiente para rechazar la hipótesis nula. Es decir, quienes perciben en mayor medida que se recompensa el esfuerzo tienden también a percibir que se recompensa el talento. Como complemento, la correlación de Kendall tau-b es menor (τ~b~ = 0,40; p < 0,001), lo que es esperable, ya que sus valores tienden a ser más pequeños que los de Spearman.
+Como ambas variables son ordinales, la asociación entre ellas se mide con la correlación de Spearman (@tbl-matriz). La asociación es positiva, de magnitud moderada y estadísticamente significativa (r~s~ = 0,46, p < 0,001, N = 2.079). Es decir, quienes perciben en mayor medida que se recompensa el esfuerzo tienden también a percibir que se recompensa el talento. La correlación de Kendall tau-b es menor (τ~b~ = 0,40), lo que es esperable, ya que sus valores tienden a ser más pequeños que los de Spearman.
+
+La @tbl-matriz también presenta las correlaciones entre ambas percepciones y los factores asociados. Ambas percepciones se asocian de forma positiva, pequeña y estadísticamente significativa con el ingreso del hogar (r~s~ = 0,11 con el esfuerzo y 0,12 con el talento, p < 0,001) y con el estatus subjetivo propio (r~s~ = 0,12 y 0,13, p < 0,001). Con el estatus de origen, la asociación es positiva, muy pequeña y estadísticamente significativa (r~s~ = 0,08 con ambas, p < 0,001). Con el nivel educacional, en cambio, la asociación es muy pequeña y no es estadísticamente significativa (r~s~ = 0,04 con ambas, p > 0,05).
+
+Entre los factores asociados, el estatus propio y el de origen tienen una asociación positiva y grande (r~s~ = 0,60). El ingreso se asocia de forma moderada con el estatus propio (r~s~ = 0,48) y con el nivel educacional (r~s~ = 0,47), y el estatus propio, de forma moderada con el nivel educacional (r~s~ = 0,34). Todas estas asociaciones son estadísticamente significativas (p < 0,001). La alta asociación entre el estatus propio y el de origen es consistente con la revisión de colinealidad descrita en Métodos.
 
 ```{r}
 #| label: tbl-matriz
-#| tbl-cap: "Matriz de correlaciones de Spearman"
 #| html-table-processing: none
+#| tbl-cap: "Matriz de correlaciones de Spearman"
 #| echo: false
 mi_matriz <- df_proc |>
   select("Esfuerzo"          = per_effort,
@@ -160,30 +165,6 @@ sjPlot::tab_corr(mi_matriz,
   triangle = "lower"
 )
 ```
-
-La @tbl-cruce-esf-tal presenta la distribución conjunta de ambas percepciones. El 44,4% de las personas da la misma respuesta en ambos ítems, el 33,2% percibe más recompensa al esfuerzo que al talento y el 22,4%, más recompensa al talento que al esfuerzo. Además, el 25,5% está de acuerdo o totalmente de acuerdo con ambas afirmaciones, y el 21,5% está en desacuerdo o totalmente en desacuerdo con ambas.
-
-```{r}
-#| label: tbl-cruce-esf-tal
-#| tbl-cap: "Percepción de recompensa al esfuerzo según percepción de recompensa al talento"
-#| html-table-processing: none
-#| echo: false
-esfuerzo <- factor(df_proc$per_effort, levels = 1:5,
-                   labels = c("1 · Totalmente en desacuerdo", "2 · En desacuerdo",
-                              "3 · Ni de acuerdo ni en desacuerdo", "4 · De acuerdo",
-                              "5 · Totalmente de acuerdo"))
-talento <- factor(df_proc$per_talent, levels = 1:5,
-                  labels = c("1", "2", "3", "4", "5"))
-sjPlot::tab_xtab(esfuerzo, talento,
-  show.obs = TRUE,
-  show.row.prc = TRUE,
-  show.summary = FALSE
-)
-```
-
-La @tbl-matriz presenta las correlaciones de Spearman entre ambas percepciones y los factores asociados. Ambas percepciones se asocian de forma positiva, pequeña y estadísticamente significativa con el ingreso del hogar (r~s~ = 0,11 con el esfuerzo y 0,12 con el talento; p < 0,001) y con el estatus subjetivo propio (r~s~ = 0,12 y 0,13; p < 0,001). Con el estatus de origen, la asociación es positiva, muy pequeña y estadísticamente significativa (r~s~ = 0,08 con ambas; p < 0,001). Con el nivel educacional, en cambio, la asociación es muy pequeña y no es estadísticamente significativa (r~s~ = 0,04 con ambas; p > 0,05).
-
-Entre los factores asociados, el estatus propio y el de origen tienen una asociación positiva y grande (r~s~ = 0,60). El ingreso se asocia de forma moderada con el estatus propio (r~s~ = 0,48) y con el nivel educacional (r~s~ = 0,47), y el estatus propio, de forma moderada con el nivel educacional (r~s~ = 0,34). Todas estas asociaciones son estadísticamente significativas (p < 0,001). La alta asociación entre el estatus propio y el de origen es consistente con la revisión de colinealidad descrita en Métodos.
 
 ## Modelos
 
