@@ -82,7 +82,7 @@ En el total de la muestra, la percepción de que se recompensa el esfuerzo es m�
 graf_factor(df_proc, "ingresos_f")
 ```
 
-En el caso del ingreso, el acuerdo aumenta a medida que sube el tramo, tanto en el esfuerzo como en el talento (@fig-nse). La diferencia es más marcada en el talento. Entre quienes tienen ingresos bajos, cerca de tres de cada diez están de acuerdo con que se recompensa, y entre quienes tienen ingresos altos, casi la mitad. En los ingresos bajos también destaca la respuesta neutra frente al talento.
+En el caso del ingreso, el acuerdo aumenta a medida que sube el tramo, tanto en el esfuerzo como en el talento (@fig-nse). La diferencia es más marcada en el talento. Entre quienes tienen ingresos bajos, cerca de tres de cada diez están de acuerdo con que se recompensa el talento, y entre quienes tienen ingresos altos, casi la mitad. En los ingresos bajos también destaca la respuesta neutra frente al talento.
 
 ```{r}
 #| label: fig-estatus
@@ -93,7 +93,7 @@ En el caso del ingreso, el acuerdo aumenta a medida que sube el tramo, tanto en 
 graf_factor(df_proc, "niv_subj")
 ```
 
-Con el estatus social subjetivo ocurre algo parecido (@fig-estatus). Quienes se ubican más arriba en la sociedad están más de acuerdo con que se recompensan el esfuerzo y el talento. En el estatus bajo, en cambio, el desacuerdo es la respuesta más frecuente, con alrededor de cuatro de cada diez personas en ambas percepciones.
+Con el estatus social subjetivo ocurre algo parecido (@fig-estatus). Quienes se ubican más arriba en la sociedad están más de acuerdo con que se recompensan el esfuerzo y el talento. En el estatus bajo, en cambio, el desacuerdo iguala al acuerdo en el esfuerzo y lo supera en el talento, con cerca de cuatro de cada diez personas en desacuerdo en ambas percepciones.
 
 ```{r}
 #| label: fig-movilidad
@@ -145,7 +145,7 @@ Como ambas variables son ordinales, la asociación entre ellas se mide con la co
 
 La @tbl-matriz también presenta las correlaciones entre ambas percepciones y los factores asociados. Ambas percepciones se asocian de forma positiva, pequeña y estadísticamente significativa con el ingreso del hogar (r~s~ = 0,11 con el esfuerzo y 0,12 con el talento, p < 0,001) y con el estatus subjetivo propio (r~s~ = 0,12 y 0,13, p < 0,001). Con el estatus de origen, la asociación es positiva, muy pequeña y estadísticamente significativa (r~s~ = 0,08 con ambas, p < 0,001). Con el nivel educacional, en cambio, la asociación es muy pequeña y no es estadísticamente significativa (r~s~ = 0,04 con ambas, p > 0,05).
 
-Entre los factores asociados, el estatus propio y el de origen tienen una asociación positiva y grande (r~s~ = 0,60). El ingreso se asocia de forma moderada con el estatus propio (r~s~ = 0,48) y con el nivel educacional (r~s~ = 0,47), y el estatus propio, de forma moderada con el nivel educacional (r~s~ = 0,34). Todas estas asociaciones son estadísticamente significativas (p < 0,001). La alta asociación entre el estatus propio y el de origen es consistente con la revisión de colinealidad descrita en Métodos.
+Entre los factores asociados, el estatus propio y el de origen tienen una asociación positiva y grande (r~s~ = 0,60). El ingreso se asocia de forma moderada con el estatus propio (r~s~ = 0,48) y con el nivel educacional (r~s~ = 0,47), y el estatus propio, de forma moderada con el nivel educacional (r~s~ = 0,34). Todas estas asociaciones son estadísticamente significativas (p < 0,001). Esta alta asociación justifica revisar la colinealidad, como se describe en Métodos.
 
 ```{r}
 #| label: tbl-matriz
@@ -166,6 +166,8 @@ sjPlot::tab_corr(mi_matriz,
   triangle = "lower"
 )
 ```
+
+_Nota_: N = 2.079. Ingreso en 14 tramos y nivel educacional en 10 categorías.
 
 ## Modelos
 
